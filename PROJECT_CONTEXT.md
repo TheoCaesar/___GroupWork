@@ -1,6 +1,6 @@
 # Project Context: Pneumonia Detection from Chest X-Rays
 
-Last updated: 2026-08-24
+Last updated: 2026-08-25
 
 ## Purpose of This File
 
@@ -71,15 +71,15 @@ Completed:
 - Phase 1 research question and experimental design drafted in chat.
 - Documentation structure initialized.
 - Fast Phase 2 dataset audit completed and documented.
+- Stratified train/validation split created from `data/train`.
+- Initial PyTorch project structure and data/model scaffolding created.
+- Local `.venv` created, but PyTorch installation did not complete.
 
 Not yet completed:
 
 - Exact duplicate or near-duplicate audit
-- Final validation split decision
-- Preprocessing pipeline
-- CNN baseline implementation
-- ResNet-50 implementation
-- Training/evaluation scripts
+- Full training loop
+- Training/evaluation execution
 - Experiment execution
 - Literature review
 - Final report
@@ -87,15 +87,15 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Finish Phase 2 decision-making and begin Phase 3/7 implementation setup.
+Complete PyTorch/torchvision installation, then verify the data loaders and model dry runs.
 
 Expected work:
 
-1. Decide and document validation strategy.
-2. Prefer a stratified validation split from `data/train`.
-3. Keep `data/test` untouched until final evaluation.
-4. Create `src/` training infrastructure.
-5. Implement preprocessing and dataset loading.
+1. Install dependencies from `requirements.txt`.
+2. Run `python -m src.train --model cnn`.
+3. Run `python -m src.train --model resnet50_frozen`.
+4. Implement full training loop with validation metrics and checkpointing.
+5. Keep `data/test` untouched until final evaluation.
 
 ## Documentation Map
 

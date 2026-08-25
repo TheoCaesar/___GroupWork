@@ -45,17 +45,36 @@ This file will contain facts established by inspecting the actual dataset progra
 
 The supplied validation split contains only 16 images total: 8 `NORMAL` and 8 `PNEUMONIA`. This is too small for reliable model selection because validation metrics will have very high variance. A single changed prediction would move validation accuracy by 6.25 percentage points.
 
-Recommended decision:
+Decision:
 
 - Do not use the supplied `val/` split alone for model selection.
 - Create a new stratified validation split from the existing `train/` directory only.
 - Keep the supplied `test/` split untouched until final evaluation.
-- Either exclude the tiny supplied `val/` split from training/validation decisions or merge it into training only after deciding and documenting the strategy. The conservative default is to ignore it for model selection and create train/validation splits from `train/`.
+- Exclude the tiny supplied `val/` split from model-selection decisions.
+
+Created split:
+
+| Derived Split | NORMAL | PNEUMONIA | Total |
+|---|---:|---:|---:|
+| Train | 1,140 | 3,294 | 4,434 |
+| Validation | 201 | 581 | 782 |
+
+Split file:
+
+`results/splits/train_val_split_seed42.json`
+
+Split method:
+
+- Source: `data/train` only.
+- Validation ratio: 15%.
+- Seed: 42.
+- Stratified by class.
+- Original `data/test` not used.
+- Original `data/val` not used.
 
 Questions to answer:
 
 - Is the instructor comfortable with replacing the supplied validation split for model selection?
-- What validation ratio should be used from `train/`? A reasonable default is 15-20% stratified by class.
 - Should exact duplicate hashing be run before training despite the added time?
 
 ## Methodological Notes
@@ -72,4 +91,10 @@ Questions to answer:
 
 ```powershell
 & 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit.json --skip-hashes
+```
+
+## Split Command
+
+```powershell
+& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\scripts\create_splits.py --data-dir .\data --val-ratio 0.15 --seed 42 --output .\results\splits\train_val_split_seed42.json
 ```
