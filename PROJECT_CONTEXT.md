@@ -70,10 +70,12 @@ Completed:
 
 - Phase 1 research question and experimental design drafted in chat.
 - Documentation structure initialized.
+- Fast Phase 2 dataset audit completed and documented.
 
 Not yet completed:
 
-- Dataset audit
+- Exact duplicate or near-duplicate audit
+- Final validation split decision
 - Preprocessing pipeline
 - CNN baseline implementation
 - ResNet-50 implementation
@@ -85,16 +87,15 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Start Phase 2: dataset audit.
+Finish Phase 2 decision-making and begin Phase 3/7 implementation setup.
 
 Expected work:
 
-1. Locate or receive the actual dataset path.
-2. Count images by split and class.
-3. Inspect image dimensions, channels, formats, corrupted files, and possible duplicates.
-4. Assess class imbalance.
-5. Evaluate whether the supplied validation split is large enough.
-6. Write findings into `docs/DATA_AUDIT.md`.
+1. Decide and document validation strategy.
+2. Prefer a stratified validation split from `data/train`.
+3. Keep `data/test` untouched until final evaluation.
+4. Create `src/` training infrastructure.
+5. Implement preprocessing and dataset loading.
 
 ## Documentation Map
 
@@ -108,4 +109,3 @@ Expected work:
 | `docs/EXPERIMENT_LOG.md` | Record of model runs and hyperparameters |
 | `docs/RESULTS_TRACKER.md` | Final metrics, confusion matrices, and result tables |
 | `docs/LITERATURE_REVIEW.md` | Verified academic sources and notes |
-

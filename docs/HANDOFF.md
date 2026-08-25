@@ -22,10 +22,16 @@ This file is the dated high-level project handoff. Each entry should summarize w
   - `docs/EXPERIMENT_LOG.md`
   - `docs/RESULTS_TRACKER.md`
   - `docs/LITERATURE_REVIEW.md`
+- Added reusable dataset audit script:
+  - `scripts/audit_dataset.py`
+- Ran fast dataset audit against `data/`.
+- Saved audit output:
+  - `results/dataset_audit.json`
+- Updated `docs/DATA_AUDIT.md` with verified dataset facts.
 
 ### Current Project State
 
-- No dataset audit has been performed yet.
+- Fast dataset audit has been performed.
 - No training code has been implemented yet.
 - No experimental results exist yet.
 - No citations have been verified yet.
@@ -37,20 +43,21 @@ This file is the dated high-level project handoff. Each entry should summarize w
 - If validation is too small, a new validation split should be created from the training set only.
 - Accuracy alone will not be used to claim model superiority.
 - The final system must be described as a classroom research classifier, not as a clinically validated diagnostic tool.
+- The supplied validation split has only 16 images and should not be used alone for model selection.
+- A stratified validation split should be created from the training set while keeping the test set untouched.
 
 ### Next Recommended Work
 
-1. Start Phase 2 dataset audit.
-2. Identify the local dataset path or download/extract the Kaggle dataset.
-3. Programmatically compute image counts by split and class.
-4. Inspect image dimensions, channels, file formats, unreadable images, and duplicates where feasible.
-5. Write the audit results into `docs/DATA_AUDIT.md`.
-6. Decide on the validation strategy before implementing training code.
+1. Decide the validation strategy, preferably a stratified split from `data/train`.
+2. Optionally run exact duplicate hashing before training.
+3. Create project code structure under `src/`.
+4. Implement dataset loading and preprocessing transforms.
+5. Implement the simple CNN baseline.
+6. Implement ResNet-50 transfer learning.
 
 ### Open Questions
 
-- Where is the dataset stored locally?
 - Is the lecturer-provided LaTeX conference template already available in the workspace?
 - Are there constraints on GPU availability, runtime, or required libraries?
 - Does the instructor require use of the original Kaggle validation split, or may we create a more reliable validation split from training data?
-
+- Should exact duplicate detection be run now, or is the fast audit sufficient before implementation?

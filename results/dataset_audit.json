@@ -1,0 +1,53 @@
+{
+  "data_dir": "C:\\Users\\nexa\\Desktop\\school\\DL\\project\\___GroupWork\\data",
+  "splits": {
+    "train": {
+      "NORMAL": 1341,
+      "PNEUMONIA": 3875,
+      "total": 5216
+    },
+    "val": {
+      "NORMAL": 8,
+      "PNEUMONIA": 8,
+      "total": 16
+    },
+    "test": {
+      "NORMAL": 234,
+      "PNEUMONIA": 390,
+      "total": 624
+    }
+  },
+  "totals_by_class": {
+    "NORMAL": 1583,
+    "PNEUMONIA": 4273
+  },
+  "total_images": 5856,
+  "extensions": {
+    ".jpeg": 5856
+  },
+  "modes": {
+    "L": 5573,
+    "RGB": 283
+  },
+  "width": {
+    "min": 384,
+    "median": 1281.0,
+    "max": 2916
+  },
+  "height": {
+    "min": 127,
+    "median": 888.0,
+    "max": 2713
+  },
+  "unreadable": [],
+  "duplicates": [],
+  "duplicate_detection": "not_run",
+  "missing_expected_dirs": [],
+  "class_distribution_percent": {
+    "NORMAL": 27.03,
+    "PNEUMONIA": 72.97
+  },
+  "duplicate_group_count": null,
+  "duplicate_image_count": null,
+  "validation_warning": "Validation split is very small for reliable model selection."
+}

@@ -45,11 +45,11 @@ The exact structure may change slightly if implementation needs justify it.
 |---|---|
 | Dataset name | Chest X-Ray Images (Pneumonia) |
 | Source | Kaggle |
-| Local path | TBD |
+| Local path | `C:\Users\nexa\Desktop\school\DL\project\___GroupWork\data` |
 | Download date | TBD |
-| Original split used? | TBD |
-| Custom validation split used? | TBD |
-| Test set untouched until final evaluation? | TBD |
+| Original split used? | Original train/test present; original validation split should not be used alone for model selection |
+| Custom validation split used? | Recommended; not yet created |
+| Test set untouched until final evaluation? | Required; no training/evaluation code run yet |
 
 Dataset audit details belong in `DATA_AUDIT.md`.
 
@@ -81,7 +81,7 @@ Record the final setup commands here once the code environment is created.
 Dataset audit:
 
 ```powershell
-# TBD
+& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit.json --skip-hashes
 ```
 
 Train CNN baseline:
@@ -110,8 +110,8 @@ Generate figures:
 
 ## Reproduction Checklist
 
-- [ ] Dataset location documented.
-- [ ] Dataset audit completed.
+- [x] Dataset location documented.
+- [x] Fast dataset audit completed.
 - [ ] Validation strategy documented.
 - [ ] Dependencies pinned or recorded.
 - [ ] Seeds recorded.
@@ -120,4 +120,3 @@ Generate figures:
 - [ ] Metric computation code documented.
 - [ ] Final test evaluation performed once per selected model.
 - [ ] Final figures and tables traceable to saved result files.
-
