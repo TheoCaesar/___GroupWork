@@ -6,3 +6,9 @@ __pycache__/
 checkpoints/
 .venv/
 results/.matplotlib/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc

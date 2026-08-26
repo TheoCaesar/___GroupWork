@@ -6,438 +6,201 @@
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{amssymb}
-
-% Include other packages here, before hyperref.
-
-% If you comment hyperref and then uncomment it, you should delete
-% egpaper.aux before re-running latex.  (Or just hit 'q' on the first latex
-% run, let it finish, and you should be clear).
 \usepackage[breaklinks=true,bookmarks=false]{hyperref}
 
-\cvprfinalcopy % *** Uncomment this line for the final submission
-
-% \def\cvprPaperID{****} % *** Enter the CVPR Paper ID here
+\cvprfinalcopy
 \def\httilde{\mbox{\tt\raisebox{-.5ex}{\symbol{126}}}}
-
-% Pages are numbered in submission mode, and unnumbered in camera-ready
-%\ifcvprfinal\pagestyle{empty}\fi
 \setcounter{page}{1}
+
 \begin{document}
 
-%%%%%%%%% TITLE
-\title{\LaTeX\ Author Guidelines for CVPR Proceedings}
+\title{Transfer Learning for Pneumonia Detection in Chest X-Rays: A Reproducible CNN and ResNet-50 Comparison}
 
-% 1st author
 \author{First Author\\
-Program, Cohort\\ %E.g MPhil DS, Cohort A
+Program, Cohort\\
 Student ID\\
-{\tt\small firstauthor@i1.org}
-% 2nd author
+{\tt\small firstauthor@example.edu}
 \and
 Second Author\\
-Program, Cohort\\ %E.g MSc CS, Cohort B
+Program, Cohort\\
 Student ID\\
-{\tt\small secondauthor@i2.org}
-% 3rd author
+{\tt\small secondauthor@example.edu}
 \and
 Third Author\\
-Program, Cohort\\ %E.g MSc DS, Cohort A
+Program, Cohort\\
 Student ID\\
-{\tt\small secondauthor@i2.org}
+{\tt\small thirdauthor@example.edu}
 }
 
 \maketitle
-%\thispagestyle{empty}
 
-%%%%%%%%% ABSTRACT
 \begin{abstract}
-   The ABSTRACT is to be in fully-justified italicized text, at the top
-   of the left-hand column, below the author and affiliation
-   information. Use the word ``Abstract'' as the title, in 12-point
-   Times, boldface type, centered relative to the column, initially
-   capitalized. The abstract is to be in 10-point, single-spaced type.
-   Leave two blank lines after the Abstract, then begin the main text.
-   Look at previous CVPR abstracts to get a feel for style and length.
+Pneumonia detection from chest radiographs is a clinically meaningful image-classification problem because false negatives can delay treatment. This project studies binary chest X-ray classification into \texttt{NORMAL} and \texttt{PNEUMONIA} using a reproducible PyTorch pipeline. We compare a simple convolutional neural network trained from scratch against ImageNet-pretrained ResNet-50 transfer learning. The original validation split contained only 16 images, so we created a stratified validation split from the training folder only and preserved the supplied test split for final evaluation. Validation results were used to select checkpoints and thresholds before testing. On the held-out test set, the CNN baseline and fine-tuned ResNet-50 both achieved pneumonia recall of 0.9974 with one false negative. However, ResNet-50 improved the overall tradeoff, reducing false positives from 153 to 100 and improving specificity from 0.3462 to 0.5726, F1-score from 0.8348 to 0.8851, and ROC-AUC from 0.9398 to 0.9788. These results suggest that transfer learning did not improve sensitivity over the CNN baseline on this test set, but it substantially improved specificity and overall discrimination. The model is not clinically validated, and conclusions are limited to this dataset and experimental setup.
 \end{abstract}
 
-%%%%%%%%% BODY TEXT
 \section{Introduction}
 
-Please follow the steps outlined below when submitting your manuscript to
-the IEEE Computer Society Press.  This style guide now has several
-important modifications (for example, you are no longer warned against the
-use of sticky tape to attach your artwork to the paper), so all authors
-should read this new version.
+Chest radiography is widely used in clinical workflows, and pneumonia detection is an important diagnostic task because missed pneumonia cases may delay treatment. Deep learning has shown strong performance in medical image analysis, but high internal performance does not automatically imply reliable clinical behavior. Models trained on chest radiographs can be affected by class imbalance, dataset artifacts, and poor generalization across data sources. This project uses the commonly used pediatric chest X-ray pneumonia dataset associated with Kermany \etal~\cite{kermany2018cell}, while auditing the local copy rather than assuming published dataset counts. For a classroom deep learning project, this makes pneumonia detection a useful problem: the task is medically meaningful, technically accessible, and requires disciplined evaluation.
 
-%-------------------------------------------------------------------------
-\subsection{Language}
+This work investigates the question: to what extent does transfer learning with an ImageNet-pretrained ResNet-50 improve pneumonia classification from chest X-rays compared with a simple CNN trained from scratch? We focus on binary classification into \texttt{NORMAL} and \texttt{PNEUMONIA}. The project compares three model configurations during validation: a CNN baseline, a frozen ResNet-50 feature extractor, and a ResNet-50 model with the final residual block and classifier fine-tuned.
 
-All manuscripts must be in English.
+The main contributions are:
+\begin{itemize}
+\item an audited and reproducible dataset workflow showing that the supplied validation split had only 16 images, motivating a stratified validation split created only from the original training folder;
+\item a controlled comparison among a CNN baseline, a frozen ImageNet-pretrained ResNet-50, and a partially fine-tuned ResNet-50 with only \texttt{layer4} and the classifier unfrozen;
+\item a validation-only threshold-selection process that froze the CNN threshold at 0.50 and the ResNet-50 threshold at 0.45 before any held-out test evaluation;
+\item a final held-out comparison showing that ResNet-50 matched the CNN baseline's pneumonia recall while reducing false positives from 153 to 100 and improving specificity, F1-score, accuracy, and ROC-AUC.
+\end{itemize}
 
-\subsection{Dual submission}
+The final test comparison shows that both the CNN and ResNet-50 models reached the same pneumonia recall, but ResNet-50 produced fewer false positives and stronger overall metrics. Thus, the benefit of transfer learning in this project is not higher sensitivity, but a better sensitivity-specificity tradeoff.
 
-Please refer to the author guidelines on the CVPR 2017 web page for a
-discussion of the policy on dual submissions.
+\section{Related Work}
 
-\subsection{Paper length}
-Papers, excluding the references section,
-must be no longer than eight pages in length. The references section
-will not be included in the page count, and there is no limit on the
-length of the references section. For example, a paper of eight pages
-with two pages of references would have a total length of 10 pages.
-{\bf There will be no extra page charges for
-  CVPR 2017.}
+Deep learning has become a central approach in medical image analysis, particularly through convolutional neural networks for classification, detection, and segmentation tasks. Litjens \etal review this broader shift and identify CNNs as a major methodological foundation across medical imaging applications~\cite{litjens2017survey}. Transfer learning is especially relevant in medical imaging because labeled medical datasets are often smaller than natural-image datasets. Shin \etal studied CNN architectures and transfer learning for computer-aided detection~\cite{shin2016tmi}, while Irfan \etal investigated transfer learning for pneumonia classification from chest X-rays~\cite{irfan2020embc}. Our project follows this line of work by comparing a CNN trained from scratch with an ImageNet-pretrained ResNet-50 model. ResNet-50 is based on residual learning introduced by He \etal~\cite{he2016resnet}, and ImageNet pretraining is rooted in the large-scale visual recognition benchmark described by Russakovsky \etal~\cite{russakovsky2015imagenet}.
 
-Overlength papers will simply not be reviewed.  This includes papers
-where the margins and formatting are deemed to have been significantly
-altered from those laid down by this style guide.  Note that this
-\LaTeX\ guide already sets figure captions and references in a smaller font.
-The reason such papers will not be reviewed is that there is no provision for
-supervised revisions of manuscripts.  The reviewing process cannot determine
-the suitability of the paper for presentation in eight pages if it is
-reviewed in eleven.  
+Prior chest radiograph studies show both the promise and limits of deep learning for pneumonia-related tasks. Kermany \etal demonstrated image-based deep learning for medical diagnosis and included pediatric pneumonia classification from chest X-rays~\cite{kermany2018cell}, which is directly related to the dataset used in this project. Rajpurkar \etal developed CheXNeXt for multi-label chest radiograph diagnosis and compared performance with practicing radiologists~\cite{rajpurkar2018chexnext}. These studies motivate the use of deep learning for chest radiograph interpretation, but their goals differ from ours. We do not attempt to build a clinical diagnostic system or compare against radiologists. Instead, our contribution is a controlled, reproducibility-focused comparison of model design choices on a binary pneumonia task: a CNN trained from scratch, a ResNet-50 feature extractor, and a partially fine-tuned ResNet-50. This narrower scope allows us to emphasize dataset audit, validation-split construction, threshold freezing, and held-out sensitivity-specificity tradeoffs.
 
-%-------------------------------------------------------------------------
-\subsection{The ruler}
-The \LaTeX\ style defines a printed ruler which should be present in the
-version submitted for review.  The ruler is provided in order that
-reviewers may comment on particular lines in the paper without
-circumlocution.  If you are preparing a document using a non-\LaTeX\
-document preparation system, please arrange for an equivalent ruler to
-appear on the final output pages.  The presence or absence of the ruler
-should not change the appearance of any other content on the page.  The
-camera ready copy should not contain a ruler. (\LaTeX\ users may uncomment
-the \verb'\cvprfinalcopy' command in the document preamble.)  Reviewers:
-note that the ruler measurements do not align well with lines in the paper
---- this turns out to be very difficult to do well when the paper contains
-many figures and equations, and, when done, looks ugly.  Just use fractional
-references (e.g.\ this line is $095.5$), although in most cases one would
-expect that the approximate location will be adequate.
+Medical imaging models also require careful evaluation because high internal performance does not guarantee robust clinical behavior. Zech \etal showed that pneumonia-screening CNNs can have variable generalization across hospital systems and may learn site-specific signals rather than only pathology~\cite{zech2018generalization}. Varoquaux and Cheplygina similarly discuss methodological risks in medical imaging machine learning, including dataset bias, leakage, and evaluation practices that can inflate performance estimates~\cite{varoquaux2022failures}. These concerns motivate our test-set discipline, validation-only threshold selection, duplicate audit, and cautious interpretation of results.
 
-\subsection{Mathematics}
+\section{Method}
 
-Please number all of your sections and displayed equations.  It is
-important for readers to be able to refer to any particular equation.  Just
-because you didn't refer to it in the text doesn't mean some future reader
-might not need to refer to it.  It is cumbersome to have to use
-circumlocutions like ``the equation second from the top of page 3 column
-1''.  (Note that the ruler will not be present in the final copy, so is not
-an alternative to equation numbers).  All authors will benefit from reading
-Mermin's description of how to write mathematics:
-\url{http://www.pamitc.org/documents/mermin.pdf}.
+\subsection{Dataset and audit}
 
+The local dataset contains chest X-ray images arranged into \texttt{train}, \texttt{val}, and \texttt{test} folders with two class labels: \texttt{NORMAL} and \texttt{PNEUMONIA}. A programmatic audit found 5,856 JPEG images. The supplied training folder contained 5,216 images, with 1,341 normal and 3,875 pneumonia examples. The supplied validation folder contained only 16 images, with 8 normal and 8 pneumonia examples. The supplied test folder contained 624 images, with 234 normal and 390 pneumonia examples.
 
-\subsection{Blind review}
+Because the original validation split was too small for reliable model selection, we created a stratified validation split from the original training folder only. This derived split used seed 42 and held out 15\% of the original training images for validation. The resulting derived training set contained 4,434 images, and the derived validation set contained 782 images. The supplied test set was not used for model or threshold selection.
 
-Many authors misunderstand the concept of anonymizing for blind
-review.  Blind review does not mean that one must remove
-citations to one's own work---in fact it is often impossible to
-review a paper unless the previous citations are known and
-available.
-
-Blind review means that you do not use the words ``my'' or ``our''
-when citing previous work.  That is all.  (But see below for
-techreports.)
-
-Saying ``this builds on the work of Lucy Smith [1]'' does not say
-that you are Lucy Smith; it says that you are building on her
-work.  If you are Smith and Jones, do not say ``as we show in
-[7]'', say ``as Smith and Jones show in [7]'' and at the end of the
-paper, include reference 7 as you would any other cited work.
-
-An example of a bad paper just asking to be rejected:
-\begin{quote}
-\begin{center}
-    An analysis of the frobnicatable foo filter.
-\end{center}
-
-   In this paper we present a performance analysis of our
-   previous paper [1], and show it to be inferior to all
-   previously known methods.  Why the previous paper was
-   accepted without this analysis is beyond me.
-
-   [1] Removed for blind review
-\end{quote}
-
-
-An example of an acceptable paper:
-
-\begin{quote}
-\begin{center}
-     An analysis of the frobnicatable foo filter.
-\end{center}
-
-   In this paper we present a performance analysis of the
-   paper of Smith \etal [1], and show it to be inferior to
-   all previously known methods.  Why the previous paper
-   was accepted without this analysis is beyond me.
-
-   [1] Smith, L and Jones, C. ``The frobnicatable foo
-   filter, a fundamental contribution to human knowledge''.
-   Nature 381(12), 1-213.
-\end{quote}
-
-If you are making a submission to another conference at the same time,
-which covers similar or overlapping material, you may need to refer to that
-submission in order to explain the differences, just as you would if you
-had previously published related work.  In such cases, include the
-anonymized parallel submission~\cite{Authors14} as additional material and
-cite it as
-\begin{quote}
-[1] Authors. ``The frobnicatable foo filter'', F\&G 2014 Submission ID 324,
-Supplied as additional material {\tt fg324.pdf}.
-\end{quote}
-
-Finally, you may feel you need to tell the reader that more details can be
-found elsewhere, and refer them to a technical report.  For conference
-submissions, the paper must stand on its own, and not {\em require} the
-reviewer to go to a techreport for further details.  Thus, you may say in
-the body of the paper ``further details may be found
-in~\cite{Authors14b}''.  Then submit the techreport as additional material.
-Again, you may not assume the reviewers will read this material. 
-
-Sometimes your paper is about a problem which you tested using a tool which
-is widely known to be restricted to a single institution.  For example,
-let's say it's 1969, you have solved a key problem on the Apollo lander,
-and you believe that the CVPR70 audience would like to hear about your
-solution.  The work is a development of your celebrated 1968 paper entitled
-``Zero-g frobnication: How being the only people in the world with access to
-the Apollo lander source code makes us a wow at parties'', by Zeus \etal.
-
-You can handle this paper like any other.  Don't write ``We show how to
-improve our previous work [Anonymous, 1968].  This time we tested the
-algorithm on a lunar lander [name of lander removed for blind review]''.
-That would be silly, and would immediately identify the authors. Instead
-write the following:
-\begin{quotation}
-\noindent
-   We describe a system for zero-g frobnication.  This
-   system is new because it handles the following cases:
-   A, B.  Previous systems [Zeus et al. 1968] didn't
-   handle case B properly.  Ours handles it by including
-   a foo term in the bar integral.
-
-   ...
-
-   The proposed system was integrated with the Apollo
-   lunar lander, and went all the way to the moon, don't
-   you know.  It displayed the following behaviours
-   which show how well we solved cases A and B: ...
-\end{quotation}
-As you can see, the above text follows standard scientific convention,
-reads better than the first version, and does not explicitly name you as
-the authors.  A reviewer might think it likely that the new paper was
-written by Zeus \etal, but cannot make any decision based on that guess.
-He or she would have to be sure that no other authors could have been
-contracted to solve problem B.
-
-FAQ: Are acknowledgements OK?  No.  Leave them for the final copy.
-
+An exact duplicate audit using SHA-256 hashes found 30 duplicate groups containing 62 images. All exact duplicate groups stayed within a single original split: 24 groups inside \texttt{train} and 6 groups inside \texttt{test}. No exact duplicate group crossed train, validation, or test boundaries. This reduces concern about exact duplicate leakage, although it does not rule out near-duplicates or patient-level overlap.
 
 \begin{figure}[t]
 \begin{center}
-\fbox{\rule{0pt}{2in} \rule{0.9\linewidth}{0pt}}
-   %\includegraphics[width=0.8\linewidth]{egfigure.eps}
+\includegraphics[width=\linewidth]{../../../results/figures/dataset_distribution_original.pdf}
 \end{center}
-   \caption{Example of caption.  It is set in Roman so that mathematics
-   (always set in Roman: $B \sin A = A \sin B$) may be included without an
-   ugly clash.}
-\label{fig:long}
-\label{fig:onecol}
+\caption{Original dataset class distribution across the supplied train, validation, and test folders. The original validation split is very small relative to the other splits.}
+\label{fig:dataset_original}
 \end{figure}
 
-\subsection{Miscellaneous}
+\subsection{Preprocessing}
 
-\noindent
-Compare the following:\\
-\begin{tabular}{ll}
- \verb'$conf_a$' &  $conf_a$ \\
- \verb'$\mathit{conf}_a$' & $\mathit{conf}_a$
-\end{tabular}\\
-See The \TeX book, p165.
+Images were loaded with Pillow and passed through the same preprocessing interface for all models. Each image was converted to RGB, resized to $224 \times 224$, converted to a tensor, and normalized with ImageNet mean and standard deviation. RGB conversion was necessary because the audit found both grayscale and RGB files, while ResNet-50 expects three input channels. The $224 \times 224$ size matches the standard input resolution for ImageNet-pretrained ResNet models and also gives the CNN baseline the same spatial input size. The same normalization was applied to the CNN baseline and ResNet-50 models so that differences in performance reflect model choice rather than preprocessing differences.
 
-The space after \eg, meaning ``for example'', should not be a
-sentence-ending space. So \eg is correct, {\em e.g.} is not.  The provided
-\verb'\eg' macro takes care of this.
+Training augmentation used mild geometric transformations: small rotations, translations, and scale changes. These augmentations were applied only to training images, not validation or test images. Aggressive augmentation was avoided because chest radiographs should not be distorted in ways that may alter clinically meaningful structure. The main special data treatment was the replacement of the original 16-image validation split with a stratified validation split from the original training folder only; the supplied test folder was reserved for final evaluation.
 
-When citing a multi-author paper, you may save space by using ``et alia'',
-shortened to ``\etal'' (not ``{\em et.\ al.}'' as ``{\em et}'' is a complete word.)
-However, use it only when there are three or more authors.  Thus, the
-following is correct: ``
-   Frobnication has been trendy lately.
-   It was introduced by Alpher~\cite{Alpher02}, and subsequently developed by
-   Alpher and Fotheringham-Smythe~\cite{Alpher03}, and Alpher \etal~\cite{Alpher04}.''
+\subsection{Models}
 
-This is incorrect: ``... subsequently developed by Alpher \etal~\cite{Alpher03} ...''
-because reference~\cite{Alpher03} has just two authors.  If you use the
-\verb'\etal' macro provided, then you need not worry about double periods
-when used at the end of a sentence as in Alpher \etal.
+The CNN baseline was trained from scratch and provides a simple comparison point without external pretrained features. It has 389,890 trainable parameters. The frozen ResNet-50 model used ImageNet-pretrained convolutional features with only the classifier trained, resulting in 4,098 trainable parameters. The fine-tuned ResNet-50 model kept most of the backbone frozen but allowed \texttt{layer4} and the classifier to update, resulting in 14,968,834 trainable parameters.
 
-For this citation style, keep multiple citations in numerical (not
-chronological) order, so prefer \cite{Alpher03,Alpher02,Authors14} to
-\cite{Alpher02,Alpher03,Authors14}.
+All reportable models were trained using AdamW, cross entropy loss, seed 42, validation F1-score for checkpoint selection, and early stopping patience of 5 epochs. CNN and frozen ResNet-50 models used batch size 32. The fine-tuned ResNet-50 model used batch size 16 due to GPU memory limits on the NVIDIA T600 Laptop GPU. Table~\ref{tab:protocol} summarizes the shared training protocol.
 
-
-\begin{figure*}
+\begin{table}[t]
 \begin{center}
-\fbox{\rule{0pt}{2in} \rule{.9\linewidth}{0pt}}
-\end{center}
-   \caption{Example of a short caption, which should be centered.}
-\label{fig:short}
-\end{figure*}
-
-%------------------------------------------------------------------------
-\section{Formatting your paper}
-
-All text must be in a two-column format. The total allowable width of the
-text area is $6\frac78$ inches (17.5 cm) wide by $8\frac78$ inches (22.54
-cm) high. Columns are to be $3\frac14$ inches (8.25 cm) wide, with a
-$\frac{5}{16}$ inch (0.8 cm) space between them. The main title (on the
-first page) should begin 1.0 inch (2.54 cm) from the top edge of the
-page. The second and following pages should begin 1.0 inch (2.54 cm) from
-the top edge. On all pages, the bottom margin should be 1-1/8 inches (2.86
-cm) from the bottom edge of the page for $8.5 \times 11$-inch paper; for A4
-paper, approximately 1-5/8 inches (4.13 cm) from the bottom edge of the
-page.
-
-%-------------------------------------------------------------------------
-\subsection{Margins and page numbering}
-
-All printed material, including text, illustrations, and charts, must be kept
-within a print area 6-7/8 inches (17.5 cm) wide by 8-7/8 inches (22.54 cm)
-high.
-Page numbers should be in footer with page numbers, centered and .75
-inches from the bottom of the page and make it start at the correct page
-number rather than the 4321 in the example.  To do this fine the line (around
-line 23)
-\begin{verbatim}
-%\ifcvprfinal\pagestyle{empty}\fi
-\setcounter{page}{4321}
-\end{verbatim}
-where the number 4321 is your assigned starting page.
-
-Make sure the first page is numbered by commenting out the first page being
-empty on line 46
-\begin{verbatim}
-%\thispagestyle{empty}
-\end{verbatim}
-
-
-%-------------------------------------------------------------------------
-\subsection{Type-style and fonts}
-
-Wherever Times is specified, Times Roman may also be used. If neither is
-available on your word processor, please use the font closest in
-appearance to Times to which you have access.
-
-MAIN TITLE. Center the title 1-3/8 inches (3.49 cm) from the top edge of
-the first page. The title should be in Times 14-point, boldface type.
-Capitalize the first letter of nouns, pronouns, verbs, adjectives, and
-adverbs; do not capitalize articles, coordinate conjunctions, or
-prepositions (unless the title begins with such a word). Leave two blank
-lines after the title.
-
-AUTHOR NAME(s) and AFFILIATION(s) are to be centered beneath the title
-and printed in Times 12-point, non-boldface type. This information is to
-be followed by two blank lines.
-
-The ABSTRACT and MAIN TEXT are to be in a two-column format.
-
-MAIN TEXT. Type main text in 10-point Times, single-spaced. Do NOT use
-double-spacing. All paragraphs should be indented 1 pica (approx. 1/6
-inch or 0.422 cm). Make sure your text is fully justified---that is,
-flush left and flush right. Please do not place any additional blank
-lines between paragraphs.
-
-Figure and table captions should be 9-point Roman type as in
-Figures~\ref{fig:onecol} and~\ref{fig:short}.  Short captions should be centred.
-
-\noindent Callouts should be 9-point Helvetica, non-boldface type.
-Initially capitalize only the first word of section titles and first-,
-second-, and third-order headings.
-
-FIRST-ORDER HEADINGS. (For example, {\large \bf 1. Introduction})
-should be Times 12-point boldface, initially capitalized, flush left,
-with one blank line before, and one blank line after.
-
-SECOND-ORDER HEADINGS. (For example, { \bf 1.1. Database elements})
-should be Times 11-point boldface, initially capitalized, flush left,
-with one blank line before, and one after. If you require a third-order
-heading (we discourage it), use 10-point Times, boldface, initially
-capitalized, flush left, preceded by one blank line, followed by a period
-and your text on the same line.
-
-%-------------------------------------------------------------------------
-\subsection{Footnotes}
-
-Please use footnotes\footnote {This is what a footnote looks like.  It
-often distracts the reader from the main flow of the argument.} sparingly.
-Indeed, try to avoid footnotes altogether and include necessary peripheral
-observations in
-the text (within parentheses, if you prefer, as in this sentence).  If you
-wish to use a footnote, place it at the bottom of the column on the page on
-which it is referenced. Use Times 8-point type, single-spaced.
-
-
-%-------------------------------------------------------------------------
-\subsection{References}
-
-List and number all bibliographical references in 9-point Times,
-single-spaced, at the end of your paper. When referenced in the text,
-enclose the citation number in square brackets, for
-example~\cite{Authors14}.  Where appropriate, include the name(s) of
-editors of referenced books.
-
-\begin{table}
-\begin{center}
-\begin{tabular}{|l|c|}
+\begin{tabular}{lc}
 \hline
-Method & Frobnability \\
-\hline\hline
-Theirs & Frumpy \\
-Yours & Frobbly \\
-Ours & Makes one's heart Frob\\
+Setting & Value \\
+\hline
+Optimizer & AdamW \\
+Loss & Cross entropy \\
+Learning rate & 0.001 \\
+Weight decay & 0.0001 \\
+Maximum epochs & 15 \\
+Early stopping & Val. F1, patience 5 \\
+Seed & 42 \\
+Batch size & 32 or 16 \\
 \hline
 \end{tabular}
 \end{center}
-\caption{Results.   Ours is better.}
+\caption{Training protocol used for reportable experiments. Batch size 16 was used for fine-tuned ResNet-50 because of GPU memory limits; the other reportable models used batch size 32.}
+\label{tab:protocol}
 \end{table}
 
-%-------------------------------------------------------------------------
-\subsection{Illustrations, graphs, and photographs}
+\subsection{Evaluation}
 
-All graphics should be centered.  Please ensure that any point you wish to
-make is resolvable in a printed copy of the paper.  Resize fonts in figures
-to match the font in the body text, and choose line widths which render
-effectively in print.  Many readers (and reviewers), even of an electronic
-copy, will choose to print your paper in order to read it.  You cannot
-insist that they do otherwise, and therefore must not assume that they can
-zoom in to see tiny details on a graphic.
+We report accuracy, precision, recall/sensitivity for pneumonia, specificity, F1-score, ROC-AUC, and confusion matrix counts. For binary classification, pneumonia is treated as the positive class. Threshold analysis was performed only on the validation split before held-out test evaluation. For the CNN baseline, threshold 0.50 achieved the best validation F1-score and was frozen for final testing. For the fine-tuned ResNet-50 model, thresholds 0.43, 0.44, and 0.45 tied for the best validation F1-score and produced zero validation false negatives. Threshold 0.45 was selected before testing to prioritize sensitivity while preserving validation specificity.
 
-When placing figures in \LaTeX, it's almost always best to use
-\verb+\includegraphics+, and to specify the  figure width as a multiple of
-the line width as in the example below
-{\small\begin{verbatim}
-   \usepackage[dvips]{graphicx} ...
-   \includegraphics[width=0.8\linewidth]
-                   {myfile.eps}
-\end{verbatim}
-}
+\section{Experiments and Results}
 
+\subsection{Experiment design}
 
-%-------------------------------------------------------------------------
-\subsection{Color}
+The model comparison is treated as an ablation-style study of transfer-learning capacity. The CNN baseline removes ImageNet pretraining entirely and tests learning from scratch. The frozen ResNet-50 adds ImageNet-pretrained features but does not update the convolutional backbone, so it tests feature extraction only. The fine-tuned ResNet-50 \texttt{layer4} model is an extension of the frozen ResNet-50 setting: it keeps the same pretrained backbone initialization but unfreezes the deepest residual block and classifier. This tests whether partial task-specific adaptation improves over fixed pretrained features. Therefore, the three variants progressively add pretraining and adaptation capacity while keeping the split, preprocessing, optimizer, and evaluation protocol fixed.
 
-Please refer to the author guidelines on the CVPR 2017 web page for a discussion
-of the use of color in your document.
+\subsection{Validation performance}
 
-%------------------------------------------------------------------------
-\section{Final copy}
+Table~\ref{tab:validation} summarizes the best validation checkpoint for each reportable model. The CNN baseline performed strongly, especially for pneumonia recall, but had weaker specificity. The frozen ResNet-50 model improved specificity over the CNN baseline but reduced recall and F1-score. Fine-tuning ResNet-50 \texttt{layer4} produced the strongest validation performance, with F1-score 0.9940 and recall 0.9983 at threshold 0.50.
 
-You must include your signed IEEE copyright release form when you submit
-your finished paper. We MUST have this form before your paper can be
-published in the proceedings.
+\begin{table}[t]
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Model & Acc. & Recall & Spec. & F1 \\
+\hline
+CNN baseline & 0.9604 & 0.9897 & 0.8756 & 0.9738 \\
+Frozen ResNet-50 & 0.9514 & 0.9587 & 0.9303 & 0.9670 \\
+ResNet-50 layer4 & 0.9910 & 0.9983 & 0.9701 & 0.9940 \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Best validation results on the derived validation split. Validation results were used for checkpoint and threshold selection only, not as final performance estimates.}
+\label{tab:validation}
+\end{table}
 
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\linewidth]{../../../results/figures/validation_f1_by_epoch.pdf}
+\end{center}
+\caption{Validation F1-score across epochs for the CNN baseline and fine-tuned ResNet-50 model. Checkpoints were selected using validation F1-score.}
+\label{fig:val_f1}
+\end{figure}
+
+\subsection{Final held-out test performance}
+
+Final held-out test evaluation was performed once after freezing each selected checkpoint and threshold. Table~\ref{tab:test_results} shows the final comparison. The CNN baseline used threshold 0.50, while ResNet-50 used threshold 0.45.
+
+\begin{table*}[t]
+\begin{center}
+\begin{tabular}{lccccccccccc}
+\hline
+Model & Th. & Acc. & Prec. & Recall & Spec. & F1 & AUC & TP & TN & FP & FN \\
+\hline
+CNN baseline & 0.50 & 0.7532 & 0.7177 & 0.9974 & 0.3462 & 0.8348 & 0.9398 & 389 & 81 & 153 & 1 \\
+ResNet-50 layer4 & 0.45 & 0.8381 & 0.7955 & 0.9974 & 0.5726 & 0.8851 & 0.9788 & 389 & 134 & 100 & 1 \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Final held-out test results after freezing checkpoints and thresholds. Both models achieved the same pneumonia recall and false-negative count, but ResNet-50 reduced false positives and improved all other reported metrics.}
+\label{tab:test_results}
+\end{table*}
+
+Both models achieved pneumonia recall/sensitivity of 0.9974, missing only 1 pneumonia image out of 390 pneumonia test images. However, ResNet-50 achieved better overall behavior. It reduced false positives from 153 to 100, increased specificity from 0.3462 to 0.5726, improved precision from 0.7177 to 0.7955, improved F1-score from 0.8348 to 0.8851, and improved ROC-AUC from 0.9398 to 0.9788.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\linewidth]{../../../results/figures/final_test_metrics_comparison.pdf}
+\end{center}
+\caption{Final held-out test metric comparison. ResNet-50 maintained the same sensitivity as the CNN baseline while improving specificity, precision, F1-score, accuracy, and ROC-AUC.}
+\label{fig:metric_comparison}
+\end{figure}
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\linewidth]{../../../results/figures/final_test_roc_curves.pdf}
+\end{center}
+\caption{Final held-out test ROC curves computed from saved pneumonia probabilities. ResNet-50 achieved higher ROC-AUC than the CNN baseline.}
+\label{fig:roc}
+\end{figure}
+
+\subsection{Discussion}
+
+The final results support transfer learning as a way to improve the operating tradeoff, rather than simply maximize pneumonia sensitivity. The CNN baseline already achieved very high sensitivity, but at the cost of many false positives. ResNet-50 preserved the same sensitivity while reducing false positives by 53. In practical terms, this means the transfer-learning model was better at retaining pneumonia detection while avoiding some unnecessary pneumonia predictions for normal images.
+
+The validation-to-test gap is also important. Validation metrics were stronger than final test metrics, particularly for specificity and F1-score. This reinforces the importance of treating validation as a model-selection tool rather than a final performance estimate. Final claims should therefore be based on the held-out test results in Table~\ref{tab:test_results}.
+
+The main observed failure mode was false-positive prediction of pneumonia for normal test images. This was especially visible in the CNN baseline, which produced 153 false positives and specificity 0.3462. ResNet-50 reduced this failure mode to 100 false positives and specificity 0.5726, but still showed limited specificity compared with its very high sensitivity. This indicates that both models were biased toward detecting pneumonia, which is understandable given the class imbalance and the sensitivity-focused thresholding, but it also limits practical reliability.
+
+\section{Conclusion}
+
+This project compared a CNN baseline trained from scratch against ImageNet-pretrained ResNet-50 transfer learning for binary pneumonia detection from chest X-rays. The final held-out test results show that both models achieved the same pneumonia recall of 0.9974 and the same false-negative count of 1. However, fine-tuned ResNet-50 produced fewer false positives and improved specificity, precision, F1-score, accuracy, and ROC-AUC. Thus, transfer learning improved the overall classification tradeoff even though it did not improve sensitivity on the final test set.
+
+The study has several limitations. The dataset is imbalanced toward pneumonia, and the original validation split was too small for reliable model selection. Although exact duplicate auditing found no cross-split leakage, near-duplicate and patient-level overlap were not assessed. The models were evaluated only on this dataset, so the results do not establish clinical readiness or external generalization. Future work should evaluate external datasets, investigate calibration, assess explainability methods such as Grad-CAM, and consider patient-level split controls where metadata are available.
 
 {\small
 \bibliographystyle{ieee}

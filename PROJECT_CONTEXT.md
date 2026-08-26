@@ -91,6 +91,8 @@ Completed:
 - Academic-style figures and final metric tables generated from saved artifacts.
 - Draft academic results section created with final tables, figure references, captions, interpretation, and limitations.
 - Literature review source set started using PubMed/IEEE/Springer/Nature-family priority sources; BibTeX entries added to `docs/assignment/latex/references.bib`.
+- First full LaTeX final-report draft created in `docs/assignment/latex/final_report.tex`.
+- Final report requirements checklist created to cross-reference assignment rubric against the LaTeX draft.
 
 Not yet completed:
 
@@ -105,11 +107,11 @@ Use the draft results section, literature review notes, generated figures/tables
 
 Expected work:
 
-1. Use the saved final ResNet-50 test result from `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`.
-2. Use the saved final CNN test result from `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`.
-3. Use `docs/REPORT_RESULTS_SECTION.md` as the starting point for the report results section.
-4. Use `docs/LITERATURE_REVIEW.md` and `docs/assignment/latex/references.bib` for related work.
-5. Use figures from `results/figures/` and tables from `results/tables/`.
+1. Replace author placeholders in `docs/assignment/latex/final_report.tex`.
+2. Use `docs/FINAL_REPORT_REQUIREMENTS_CHECKLIST.md` for the next editing pass.
+3. Strengthen missing/weak sections: preprocessing, ablation-style comparison, hyperparameters, and failure modes.
+4. Build the LaTeX PDF on a machine with `pdflatex` and `bibtex` installed.
+5. Check page count and figure placement against the 5-7 page requirement.
 6. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
 
 Latest reportable validation result:
@@ -162,5 +164,6 @@ Interpretation: both models tied on pneumonia recall and false negatives, but Re
 | `docs/RESULTS_TRACKER.md` | Final metrics, confusion matrices, and result tables |
 | `docs/FIGURES_AND_TABLES.md` | Academic figure/table inventory and regeneration command |
 | `docs/REPORT_RESULTS_SECTION.md` | Draft academic results section with figure/table references |
+| `docs/FINAL_REPORT_REQUIREMENTS_CHECKLIST.md` | Cross-reference between assignment requirements and current LaTeX draft |
 | `docs/LITERATURE_REVIEW.md` | Verified academic sources and notes |
 | `docs/PRESENTATION_STORY.md` | Presentation/viva narrative: what was done, why, how, results, and limitations |

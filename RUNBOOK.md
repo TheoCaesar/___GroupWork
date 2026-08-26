@@ -327,6 +327,26 @@ Outputs:
 
 Use `docs/FIGURES_AND_TABLES.md` for the artifact inventory and academic-use notes.
 
+## Build Final LaTeX Report
+
+The report source is:
+
+```text
+docs/assignment/latex/final_report.tex
+```
+
+Build from the LaTeX folder on a machine with a LaTeX distribution installed:
+
+```powershell
+cd C:\Users\nexa\Desktop\school\DL\project\___GroupWork\docs\assignment\latex
+pdflatex -interaction=nonstopmode final_report.tex
+bibtex final_report
+pdflatex -interaction=nonstopmode final_report.tex
+pdflatex -interaction=nonstopmode final_report.tex
+```
+
+Current note: `pdflatex` was not available in the Codex shell used on 2026-08-26, so the `.tex` file was statically checked but not rendered to a fresh PDF in that environment.
+
 ## What To Commit
 
 Check status:

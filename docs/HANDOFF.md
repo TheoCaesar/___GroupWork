@@ -25,6 +25,97 @@ This file is the dated high-level project handoff. Each entry should summarize w
   - ResNet and ImageNet pretraining foundations;
   - chest radiograph generalization and medical imaging ML evaluation risks.
 
+### First LaTeX Final Report Draft Created
+
+- Replaced the placeholder CVPR template text in `docs/assignment/latex/final_report.tex`.
+- Draft title:
+  - `Transfer Learning for Pneumonia Detection in Chest X-Rays: A Reproducible CNN and ResNet-50 Comparison`
+- Draft structure follows the assignment format:
+  - Abstract
+  - Introduction
+  - Related Work
+  - Method
+  - Experiments and Results
+  - Conclusion
+  - References
+- Included:
+  - dataset audit and split rationale;
+  - related work citations;
+  - model/training method;
+  - validation selection summary;
+  - final held-out test table;
+  - generated academic figures;
+  - limitations and future work.
+- Static checks completed:
+  - all included figure paths resolve;
+  - all cited BibTeX keys exist;
+  - abstract is under 300 words;
+  - document has 5 main sections.
+- Build note:
+  - `pdflatex` was not available in the Codex shell, so the paper was not rendered to a fresh PDF here.
+  - Build command is documented in `RUNBOOK.md`.
+- Remaining work:
+  - fill author names, programs/cohorts, student IDs, and emails;
+  - compile PDF locally;
+  - check page count and figure placement.
+
+### LaTeX Draft Refinement
+
+- Revised the introduction contribution bullets to be project-specific:
+  - dataset audit and derived validation split;
+  - CNN/frozen ResNet-50/fine-tuned ResNet-50 comparison;
+  - validation-only threshold freezing;
+  - final false-positive reduction from CNN to ResNet-50.
+- Removed the wide confusion-matrix figure from the main paper draft because it floated into the references.
+- The final results table still reports TP, TN, FP, and FN counts, so the confusion information remains in the paper.
+- Confusion-matrix figure files remain available for slides or supplementary material under `results/figures/`.
+
+### Final Report Requirements Checklist Added
+
+- Added `docs/FINAL_REPORT_REQUIREMENTS_CHECKLIST.md`.
+- Purpose:
+  - cross-reference the assignment requirements from `Final Report Format.pdf` against `docs/assignment/latex/final_report.tex`;
+  - identify where each requirement appears in the current draft;
+  - mark gaps before the next LaTeX editing pass.
+- Main gaps identified:
+  - preprocessing exists but is too thin for the Method/Experiments rubric;
+  - ablation/component-impact framing is not explicit enough;
+  - hyperparameters and training protocol need a compact table or paragraph;
+  - failure modes should be discussed directly;
+  - dataset source should be named more explicitly;
+  - visualizations should be framed as training curves, ROC curves, and metric comparisons, while Grad-CAM remains future work unless implemented.
+
+### LaTeX Draft Strengthened Against Rubric
+
+- Updated `docs/assignment/latex/final_report.tex` to address checklist gaps:
+  - named the Kermany pediatric chest X-ray dataset context in the Introduction;
+  - expanded preprocessing to include RGB conversion, resizing, tensor conversion, ImageNet normalization, augmentation, and validation split replacement;
+  - added a compact training protocol table;
+  - added an explicit ablation-style experiment design paragraph;
+  - added an explicit failure-mode discussion focused on false positives and specificity.
+- Updated `docs/FINAL_REPORT_REQUIREMENTS_CHECKLIST.md` to mark the addressed items.
+- Static checks:
+  - figure paths resolve;
+  - abstract remains under 300 words;
+  - current draft has 5 sections, 8 subsections, 4 figures, and 3 tables;
+  - only intentional placeholders are author names, programs/cohorts, student IDs, and emails.
+- Next required check:
+  - rebuild in WSL and inspect page count plus figure/table placement.
+
+### LaTeX Positioning And Page Count Updated
+
+- User rebuilt the PDF in WSL and reported:
+  - producer: `pdfTeX-1.40.28`
+  - pages: 5
+  - page size: letter
+  - PDF version: 1.7
+- Updated the draft to use the available page-count headroom:
+  - sharpened Related Work difference from prior studies;
+  - clarified that the project is not a clinical/radiologist-comparison study;
+  - described the work as a reproducibility-focused CNN vs ResNet transfer-learning comparison;
+  - strengthened ablation-style framing by explicitly stating that ResNet-50 `layer4` fine-tuning extends the frozen ResNet-50 setting.
+- Updated `docs/FINAL_REPORT_REQUIREMENTS_CHECKLIST.md` with the 5-page build status.
+
 ### Academic Figures And Tables Generated
 
 - Added `scripts/generate_academic_artifacts.py` to regenerate academic-style outputs from saved project artifacts.

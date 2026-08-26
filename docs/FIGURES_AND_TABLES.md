@@ -37,6 +37,8 @@ The script reads saved audit, training, and evaluation artifacts. It does not tr
 
 Each figure is saved as both `.png` and `.pdf`.
 
+Note: the confusion matrix figures are useful for slides or supplementary material. In the main LaTeX report, the final test table already includes TP, TN, FP, and FN counts, so the wide confusion-matrix figure may be omitted if it causes float placement problems.
+
 ## Generated Tables
 
 | Table | Path | Purpose |

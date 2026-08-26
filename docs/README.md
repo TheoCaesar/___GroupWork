@@ -19,8 +19,9 @@ Recommended workflow:
 7. Keep setup and reproduction steps current in `REPRODUCIBILITY.md`.
 8. Use `PRESENTATION_STORY.md` for report, slides, and viva narrative.
 9. Use `REPORT_RESULTS_SECTION.md` as the draft academic results section.
-10. Use `FIGURES_AND_TABLES.md` to track generated academic figures/tables.
-11. Add only verified papers to `LITERATURE_REVIEW.md`.
+10. Use `FINAL_REPORT_REQUIREMENTS_CHECKLIST.md` before each final-paper editing pass.
+11. Use `FIGURES_AND_TABLES.md` to track generated academic figures/tables.
+12. Add only verified papers to `LITERATURE_REVIEW.md`.
 
 ## Documentation Principles
 
@@ -43,5 +44,6 @@ Recommended workflow:
 | `RESULTS_TRACKER.md` | Evaluation metrics, confusion matrices, final comparison tables |
 | `FIGURES_AND_TABLES.md` | Generated academic figures/tables and regeneration command |
 | `REPORT_RESULTS_SECTION.md` | Draft academic results section with figure/table references |
+| `FINAL_REPORT_REQUIREMENTS_CHECKLIST.md` | Cross-reference between assignment requirements and current LaTeX draft |
 | `PRESENTATION_STORY.md` | Presentation-friendly story of what was done, why, how, results, and limitations |
 | `LITERATURE_REVIEW.md` | Academic references and relevance notes |
