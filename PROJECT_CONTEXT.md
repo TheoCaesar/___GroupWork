@@ -87,7 +87,7 @@ Completed:
 Not yet completed:
 
 - Exact duplicate or near-duplicate audit
-- Final threshold selection
+- Final test evaluation threshold confirmation in report notes
 - Final held-out test evaluation
 - Literature review
 - Final report
@@ -95,15 +95,15 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Decide the final model-selection threshold using validation evidence before touching the held-out test set.
+Run exact duplicate or near-duplicate audit before final claims, then prepare for one final held-out test evaluation.
 
 Expected work:
 
-1. Review validation threshold behavior for `resnet50_layer4_cuda`.
-2. Decide whether to use the default threshold 0.50 or a validation-chosen threshold such as 0.45.
-3. Optionally run a finer validation threshold sweep around 0.35 to 0.55.
-4. Run exact duplicate or near-duplicate audit before final claims.
-5. Keep `data/test` untouched until model and threshold are frozen.
+1. Run exact duplicate or near-duplicate audit before final claims.
+2. Use `resnet50_layer4_cuda_best.pt` as the selected checkpoint unless a documented issue is found.
+3. Use threshold 0.45 as the validation-selected operating threshold unless the team chooses the default threshold 0.50 for simplicity.
+4. Run final evaluation on `data/test` only after confirming the selected model and threshold.
+5. Record final test results in `docs/RESULTS_TRACKER.md`.
 
 Latest reportable validation result:
 
@@ -120,6 +120,8 @@ Current validation interpretation:
 - Frozen ResNet-50 was more specific than the CNN baseline, but did not improve F1 or recall.
 - Validation ROC-AUC for `resnet50_layer4_cuda` at the saved checkpoint is 0.9998.
 - A coarse validation threshold sweep found threshold 0.45 gives 100% recall with 6 false positives and 0 false negatives; threshold 0.90 maximizes coarse-sweep F1 but has 5 false negatives.
+- A finer validation sweep from 0.35 to 0.55 found thresholds 0.43, 0.44, and 0.45 tie for best validation F1 at 0.9949, with TP 581, TN 195, FP 6, FN 0.
+- Recommended validation-selected threshold: 0.45.
 - These are validation results only; the held-out test set is still untouched.
 
 ## Documentation Map

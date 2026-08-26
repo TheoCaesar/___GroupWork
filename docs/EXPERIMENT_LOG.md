@@ -106,6 +106,9 @@ Notes:
 - This is currently the strongest validation model among the reportable runs, improving validation F1 and pneumonia recall over both the CNN baseline and frozen ResNet-50.
 - Validation-only threshold sweep artifacts were saved under `results/evaluations/resnet50_layer4_cuda_val/`.
 - Coarse threshold sweep found threshold 0.45 gives 100% validation recall with 6 false positives and 0 false negatives; threshold 0.90 gives the highest coarse-sweep F1 but has 5 false negatives.
+- Fine validation sweep artifacts were saved under `results/evaluations/resnet50_layer4_cuda_val_fine_sweep/`.
+- Fine sweep from 0.35 to 0.55 in 0.01 steps found thresholds 0.43, 0.44, and 0.45 tie for best validation F1 at 0.9949, with TP 581, TN 195, FP 6, FN 0.
+- Recommended validation-selected threshold: 0.45.
 - The held-out test set remains untouched.
 
 ### Experiment ID: `resnet50_frozen_cuda`

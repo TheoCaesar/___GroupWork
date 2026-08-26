@@ -13,7 +13,7 @@ This file is the dated high-level project handoff. Each entry should summarize w
   - saving metrics to JSON;
   - exporting per-image pneumonia probabilities;
   - computing validation ROC-AUC;
-  - sweeping thresholds from 0.05 to 0.95.
+  - sweeping thresholds with configurable start, stop, and step values.
 - Ran validation-only evaluation for the current leading checkpoint:
   - command: `python -m src.evaluate --checkpoint checkpoints/resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val --export-probabilities --sweep-thresholds`
   - metrics: `results/evaluations/resnet50_layer4_cuda_val/metrics.json`
@@ -30,16 +30,22 @@ This file is the dated high-level project handoff. Each entry should summarize w
   - threshold 0.45 produced 100% validation recall with 6 false positives and 0 false negatives.
   - threshold 0.90 produced the highest coarse-sweep validation F1, with 0 false positives and 5 false negatives.
   - Because pneumonia false negatives are especially important, threshold choice should be discussed carefully before final testing.
+- Fine threshold sweep:
+  - command: `python -m src.evaluate --checkpoint checkpoints/resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val_fine_sweep --sweep-thresholds --threshold-start 0.35 --threshold-stop 0.55 --threshold-step 0.01`
+  - metrics: `results/evaluations/resnet50_layer4_cuda_val_fine_sweep/metrics.json`
+  - thresholds 0.43, 0.44, and 0.45 tied for best validation F1 at 0.9949.
+  - each of those thresholds had TP 581, TN 195, FP 6, FN 0.
+  - recommended validation-selected threshold: 0.45.
 - Important interpretation:
   - This analysis used the derived validation split only.
   - The final test set remains untouched.
 
 ### Next Recommended Work
 
-1. Decide whether model selection should use default threshold 0.50 or a validation-chosen threshold such as 0.45.
-2. If the team wants a cleaner threshold-search story, add a finer validation threshold sweep around 0.35 to 0.55.
-3. Run exact duplicate or near-duplicate audit before final claims.
-4. Once model and threshold are frozen, run final evaluation on `data/test` exactly once per selected model.
+1. Run exact duplicate or near-duplicate audit before final claims.
+2. Confirm with the team whether final test evaluation should use threshold 0.45 or default threshold 0.50.
+3. Once model and threshold are frozen, run final evaluation on `data/test` exactly once per selected model.
+4. Record final test metrics in `docs/RESULTS_TRACKER.md`.
 
 ### Full Fine-Tuned ResNet-50 Layer4 Completed
 

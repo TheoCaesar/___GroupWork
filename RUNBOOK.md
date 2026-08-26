@@ -14,12 +14,13 @@ Completed step:
 2. Saved the best checkpoint at `checkpoints/resnet50_layer4_cuda_best.pt`.
 3. Implemented `src/evaluate.py` for checkpoint evaluation.
 4. Evaluated the best checkpoint on the derived validation split only.
-5. Exported validation metrics, ROC-AUC, probability predictions, and a coarse threshold sweep.
+5. Exported validation metrics, ROC-AUC, probability predictions, and threshold sweeps.
 
 Latest validation artifacts:
 
 - `results/evaluations/resnet50_layer4_cuda_val/metrics.json`
 - `results/evaluations/resnet50_layer4_cuda_val/probabilities.csv`
+- `results/evaluations/resnet50_layer4_cuda_val_fine_sweep/metrics.json`
 
 Important: `data/test` is still untouched. Do not run test evaluation until the model and threshold are chosen.
 
@@ -48,6 +49,8 @@ Threshold sweep note:
 
 - Threshold `0.45`: validation recall 1.0000, TP 581, TN 195, FP 6, FN 0.
 - Threshold `0.90`: highest coarse-sweep validation F1, TP 576, TN 201, FP 0, FN 5.
+- Fine sweep from `0.35` to `0.55` found thresholds `0.43`, `0.44`, and `0.45` tie for best validation F1 at `0.9949`.
+- Recommended validation-selected threshold: `0.45`.
 - Because pneumonia false negatives matter, do not choose a threshold by F1 alone without discussing the false-negative tradeoff.
 
 ## Open a Terminal
@@ -184,6 +187,12 @@ Outputs:
 - `results/evaluations/resnet50_layer4_cuda_val/metrics.json`
 - `results/evaluations/resnet50_layer4_cuda_val/probabilities.csv`
 
+Run a fine validation threshold sweep:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val_fine_sweep --sweep-thresholds --threshold-start 0.35 --threshold-stop 0.55 --threshold-step 0.01
+```
+
 Use validation results to choose the final model and threshold.
 
 ## Choose Final Threshold
@@ -192,8 +201,9 @@ Recommended decision process:
 
 1. Start with threshold `0.50` because it is the standard default.
 2. Compare with threshold `0.45` because it achieved zero validation false negatives in the coarse sweep.
-3. Consider a finer threshold sweep around `0.35` to `0.55` if you want a stronger threshold-selection argument.
-4. Document the chosen threshold in `docs/HANDOFF.md`, `docs/EXPERIMENT_LOG.md`, and `PROJECT_CONTEXT.md`.
+3. Use the fine sweep result: thresholds `0.43`, `0.44`, and `0.45` tied for best validation F1 and zero false negatives.
+4. Recommended threshold for final evaluation: `0.45`, unless the team chooses default `0.50` for simplicity.
+5. Document the chosen threshold in `docs/HANDOFF.md`, `docs/EXPERIMENT_LOG.md`, and `PROJECT_CONTEXT.md`.
 
 Do not use `data/test` to choose the threshold.
 
@@ -231,13 +241,13 @@ git status --short
 Suggested commit message for the current work:
 
 ```text
-Add validation evaluation runbook and ResNet results
+Add checkpoint evaluator, runbook, and threshold sweep
 ```
 
 More detailed alternative:
 
 ```text
-Add checkpoint evaluator and document ResNet validation results
+Add checkpoint evaluator and document ResNet validation threshold analysis
 ```
 
 ## If Codex Is Unavailable

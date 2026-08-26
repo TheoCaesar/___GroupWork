@@ -166,6 +166,9 @@ def main() -> None:
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--export-probabilities", action="store_true")
     parser.add_argument("--sweep-thresholds", action="store_true")
+    parser.add_argument("--threshold-start", type=float, default=0.05)
+    parser.add_argument("--threshold-stop", type=float, default=0.95)
+    parser.add_argument("--threshold-step", type=float, default=0.05)
     args = parser.parse_args()
 
     set_seed(args.seed)
@@ -219,7 +222,13 @@ def main() -> None:
     }
 
     if args.sweep_thresholds:
-        output["threshold_sweep"] = threshold_sweep(y_true, probabilities)
+        output["threshold_sweep"] = threshold_sweep(
+            y_true,
+            probabilities,
+            start=args.threshold_start,
+            stop=args.threshold_stop,
+            step=args.threshold_step,
+        )
 
     write_json(output, output_dir / "metrics.json")
 
