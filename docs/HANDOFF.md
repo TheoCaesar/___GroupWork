@@ -4,6 +4,34 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Hash/Verify Dataset Audit Completed
+
+- Ran the full dataset audit with SHA-256 exact duplicate detection and Pillow verification:
+  - command: `.\.venv\Scripts\python.exe .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit_with_hashes.json --verify-images`
+  - output: `results/dataset_audit_with_hashes.json`
+- Results:
+  - total images: 5,856
+  - unreadable files: 0
+  - exact duplicate groups: 30
+  - images inside duplicate groups: 62
+  - duplicate groups entirely within `train`: 24
+  - duplicate groups entirely within `test`: 6
+  - cross-split exact duplicate groups: 0
+- Interpretation:
+  - No exact duplicate leakage was detected across train, validation, and test splits.
+  - Exact duplicates remain inside some original splits.
+  - This does not rule out near-duplicates or patient-level overlap.
+- Important test-set note:
+  - This was an integrity/leakage audit, not model evaluation.
+  - The held-out test set remains unused for model performance evaluation.
+
+### Next Recommended Work
+
+1. Confirm final model: `checkpoints/resnet50_layer4_cuda_best.pt`.
+2. Confirm final threshold: validation-selected `0.45`, unless the team chooses default `0.50` for simplicity.
+3. Run final test evaluation once with the frozen model and threshold.
+4. Record final test metrics in `docs/RESULTS_TRACKER.md`.
+
 ### Evaluation Tooling and Validation Analysis Added
 
 - Replaced the `src/evaluate.py` placeholder with a reusable checkpoint evaluator.
@@ -42,10 +70,10 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ### Next Recommended Work
 
-1. Run exact duplicate or near-duplicate audit before final claims.
-2. Confirm with the team whether final test evaluation should use threshold 0.45 or default threshold 0.50.
-3. Once model and threshold are frozen, run final evaluation on `data/test` exactly once per selected model.
-4. Record final test metrics in `docs/RESULTS_TRACKER.md`.
+1. Confirm with the team whether final test evaluation should use threshold 0.45 or default threshold 0.50.
+2. Once model and threshold are frozen, run final evaluation on `data/test` exactly once per selected model.
+3. Record final test metrics in `docs/RESULTS_TRACKER.md`.
+4. Treat near-duplicate or patient-level overlap checks as optional extra rigor if time allows.
 
 ### Full Fine-Tuned ResNet-50 Layer4 Completed
 

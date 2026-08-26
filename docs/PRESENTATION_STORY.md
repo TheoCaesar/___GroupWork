@@ -82,6 +82,14 @@ Why this matters:
 - The derived validation set is large enough to compare models more reliably.
 - Stratification preserves the class imbalance pattern.
 
+The stricter hash/verify audit found 30 exact duplicate groups containing 62 images. All exact duplicate groups stayed within a single original split: 24 groups inside `train` and 6 groups inside `test`. No exact duplicate group crossed train/validation/test boundaries.
+
+Why this matters:
+
+- It reduces concern that validation results are inflated by exact duplicate leakage across splits.
+- It confirms all images could be opened by Pillow during verification.
+- It does not rule out near-duplicates or patient-level overlap, so that remains a limitation.
+
 ## Preprocessing
 
 Images are loaded with Pillow, converted to RGB, resized to `224 x 224`, converted to tensors, and normalized with ImageNet mean/std.
@@ -236,13 +244,13 @@ Suggested flow:
 - The dataset is imbalanced toward pneumonia.
 - The model is not clinically validated.
 - Chest X-ray labels may contain noise.
-- We have not yet completed duplicate or near-duplicate auditing.
+- Exact duplicate auditing found no cross-split leakage, but near-duplicate and patient-level overlap auditing has not been completed.
 - External generalization to other hospitals or imaging devices is unknown.
 
 ## Next Steps
 
-1. Run exact duplicate or near-duplicate audit before final claims.
-2. Freeze the selected model and threshold.
-3. Run final test evaluation once.
-4. Update `docs/RESULTS_TRACKER.md` with final test metrics.
-5. Build report tables and presentation slides from saved artifacts.
+1. Freeze the selected model and threshold.
+2. Run final test evaluation once.
+3. Update `docs/RESULTS_TRACKER.md` with final test metrics.
+4. Build report tables and presentation slides from saved artifacts.
+5. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.

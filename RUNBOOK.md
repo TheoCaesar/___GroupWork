@@ -15,6 +15,7 @@ Completed step:
 3. Implemented `src/evaluate.py` for checkpoint evaluation.
 4. Evaluated the best checkpoint on the derived validation split only.
 5. Exported validation metrics, ROC-AUC, probability predictions, and threshold sweeps.
+6. Ran the stricter hash/verify dataset audit and confirmed no exact duplicate leakage across train/validation/test splits.
 
 Latest validation artifacts:
 
@@ -118,7 +119,15 @@ Stricter exact duplicate audit:
 .\.venv\Scripts\python.exe .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit_with_hashes.json --verify-images
 ```
 
-The hash audit can take longer. Use it before final claims if time allows.
+Latest completed hash/verify audit:
+
+- Output: `results/dataset_audit_with_hashes.json`
+- Unreadable images: `0`
+- Exact duplicate groups: `30`
+- Images inside duplicate groups: `62`
+- Cross-split exact duplicate groups: `0`
+
+Interpretation: exact duplicates exist inside some original splits, but no exact duplicate group crosses train/validation/test boundaries. This reduces concern about exact duplicate leakage, but it does not rule out near-duplicates or patient-level overlap. Rerun the command above if the dataset changes.
 
 ## Create Train/Validation Split
 
@@ -230,6 +239,12 @@ After final test evaluation, update:
 - `docs/HANDOFF.md`
 - `PROJECT_CONTEXT.md`
 
+Current planned final test command if the team freezes the validation-selected threshold `0.45`:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
+```
+
 ## What To Commit
 
 Check status:
@@ -241,13 +256,13 @@ git status --short
 Suggested commit message for the current work:
 
 ```text
-Add checkpoint evaluator, runbook, and threshold sweep
+Add evaluator, runbook, and dataset audit documentation
 ```
 
 More detailed alternative:
 
 ```text
-Add checkpoint evaluator and document ResNet validation threshold analysis
+Document ResNet validation workflow and duplicate audit
 ```
 
 ## If Codex Is Unavailable

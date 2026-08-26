@@ -73,11 +73,11 @@ Planned controls:
 Record the final setup commands here once the code environment is created.
 
 ```powershell
-& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m venv .\.venv
-& '.\.venv\Scripts\python.exe' -m ensurepip --upgrade
-& '.\.venv\Scripts\python.exe' -m pip install --upgrade pip
-& '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
-& '.\.venv\Scripts\python.exe' -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+py -3.12 -m venv .\.venv
+.\.venv\Scripts\python.exe -m ensurepip --upgrade
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 ```
 
 Dependency install status as of 2026-08-26:
@@ -91,8 +91,22 @@ Dependency install status as of 2026-08-26:
 Dataset audit:
 
 ```powershell
-& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit.json --skip-hashes
+.\.venv\Scripts\python.exe .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit.json --skip-hashes
 ```
+
+Hash/verify dataset audit:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit_with_hashes.json --verify-images
+```
+
+Hash/verify audit status:
+
+- Completed on 2026-08-26.
+- Unreadable files: 0.
+- Exact duplicate groups: 30.
+- Images inside duplicate groups: 62.
+- Cross-split exact duplicate groups: 0.
 
 Train CNN baseline:
 
@@ -148,5 +162,6 @@ Generate figures:
 - [x] Training commands recorded.
 - [x] Checkpoint paths recorded.
 - [x] Metric computation code documented.
+- [x] Exact duplicate hash audit completed.
 - [ ] Final test evaluation performed once per selected model.
 - [ ] Final figures and tables traceable to saved result files.

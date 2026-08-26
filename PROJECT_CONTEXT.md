@@ -84,10 +84,11 @@ Completed:
 - Reusable checkpoint evaluator implemented in `src/evaluate.py`.
 - Validation-only evaluation and threshold sweep completed for `resnet50_layer4_cuda`.
 - Presentation narrative started in `docs/PRESENTATION_STORY.md`.
+- Full hash/verify dataset audit completed; no cross-split exact duplicate leakage detected.
 
 Not yet completed:
 
-- Exact duplicate or near-duplicate audit
+- Near-duplicate or patient-level overlap audit
 - Final test evaluation threshold confirmation in report notes
 - Final held-out test evaluation
 - Literature review
@@ -96,15 +97,15 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Run exact duplicate or near-duplicate audit before final claims, then prepare for one final held-out test evaluation.
+Confirm final model and threshold, then prepare for one final held-out test evaluation.
 
 Expected work:
 
-1. Run exact duplicate or near-duplicate audit before final claims.
-2. Use `resnet50_layer4_cuda_best.pt` as the selected checkpoint unless a documented issue is found.
-3. Use threshold 0.45 as the validation-selected operating threshold unless the team chooses the default threshold 0.50 for simplicity.
-4. Run final evaluation on `data/test` only after confirming the selected model and threshold.
-5. Record final test results in `docs/RESULTS_TRACKER.md`.
+1. Use `resnet50_layer4_cuda_best.pt` as the selected checkpoint unless a documented issue is found.
+2. Use threshold 0.45 as the validation-selected operating threshold unless the team chooses the default threshold 0.50 for simplicity.
+3. Run final evaluation on `data/test` only after confirming the selected model and threshold.
+4. Record final test results in `docs/RESULTS_TRACKER.md`.
+5. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
 
 Latest reportable validation result:
 
@@ -123,6 +124,7 @@ Current validation interpretation:
 - A coarse validation threshold sweep found threshold 0.45 gives 100% recall with 6 false positives and 0 false negatives; threshold 0.90 maximizes coarse-sweep F1 but has 5 false negatives.
 - A finer validation sweep from 0.35 to 0.55 found thresholds 0.43, 0.44, and 0.45 tie for best validation F1 at 0.9949, with TP 581, TN 195, FP 6, FN 0.
 - Recommended validation-selected threshold: 0.45.
+- Exact duplicate hash audit found 30 duplicate groups and 62 images, but 0 duplicate groups crossing train/validation/test splits.
 - These are validation results only; the held-out test set is still untouched.
 
 ## Documentation Map

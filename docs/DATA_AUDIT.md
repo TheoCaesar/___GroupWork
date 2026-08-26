@@ -1,6 +1,6 @@
 # Dataset Audit
 
-Last updated: 2026-08-24
+Last updated: 2026-08-26
 
 This file will contain facts established by inspecting the actual dataset programmatically. Do not fill it with expected Kaggle values unless they are verified locally.
 
@@ -10,8 +10,9 @@ This file will contain facts established by inspecting the actual dataset progra
 |---|---|
 | Dataset path | `C:\Users\nexa\Desktop\school\DL\project\___GroupWork\data` |
 | Audit script/path | `scripts/audit_dataset.py` |
-| Audit output | `results/dataset_audit.json` |
-| Audit date | 2026-08-24 |
+| Fast audit output | `results/dataset_audit.json` |
+| Hash/verify audit output | `results/dataset_audit_with_hashes.json` |
+| Latest audit date | 2026-08-26 |
 
 ## Split and Class Counts
 
@@ -38,8 +39,33 @@ This file will contain facts established by inspecting the actual dataset progra
 | Minimum dimensions | Width 384 px, height 127 px |
 | Maximum dimensions | Width 2,916 px, height 2,713 px |
 | Median dimensions | Width 1,281 px, height 888 px |
-| Corrupted/unreadable files | 0 detected by fast Pillow metadata open |
-| Duplicate or near-duplicate files | Exact duplicate hashing not run in fast audit; near-duplicate detection not yet performed |
+| Corrupted/unreadable files | 0 detected by Pillow verification |
+| Exact duplicate files | 30 duplicate groups, 62 images by SHA-256 |
+| Cross-split exact duplicate groups | 0 |
+| Near-duplicate files | Not yet assessed |
+
+## Exact Duplicate Audit
+
+The full hash/verify audit was run on 2026-08-26 and saved to:
+
+`results/dataset_audit_with_hashes.json`
+
+Summary:
+
+| Finding | Value |
+|---|---:|
+| Total exact duplicate groups | 30 |
+| Total images inside duplicate groups | 62 |
+| Duplicate groups entirely within `train` | 24 |
+| Duplicate groups entirely within `test` | 6 |
+| Duplicate groups crossing train/validation/test splits | 0 |
+| Unreadable files | 0 |
+
+Interpretation:
+
+- No exact duplicate leakage was detected across train, validation, and test splits.
+- Exact duplicates exist within the original training split and within the original test split.
+- The audit does not rule out near-duplicates or patient-level overlap; it only checks byte-identical files.
 
 ## Validation Split Assessment
 
@@ -75,7 +101,7 @@ Split method:
 Questions to answer:
 
 - Is the instructor comfortable with replacing the supplied validation split for model selection?
-- Should exact duplicate hashing be run before training despite the added time?
+- Should near-duplicate or patient-level overlap checks be attempted, if time permits?
 
 ## Methodological Notes
 
@@ -90,11 +116,17 @@ Questions to answer:
 ## Audit Command
 
 ```powershell
-& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit.json --skip-hashes
+.\.venv\Scripts\python.exe .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit.json --skip-hashes
+```
+
+## Hash/Verify Audit Command
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\audit_dataset.py --data-dir .\data --output .\results\dataset_audit_with_hashes.json --verify-images
 ```
 
 ## Split Command
 
 ```powershell
-& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\scripts\create_splits.py --data-dir .\data --val-ratio 0.15 --seed 42 --output .\results\splits\train_val_split_seed42.json
+.\.venv\Scripts\python.exe .\scripts\create_splits.py --data-dir .\data --val-ratio 0.15 --seed 42 --output .\results\splits\train_val_split_seed42.json
 ```
