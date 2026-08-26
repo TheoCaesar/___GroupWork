@@ -11,12 +11,13 @@ Update documentation as work is completed. Do not wait until the final report to
 Recommended workflow:
 
 1. Start each session by reading `../PROJECT_CONTEXT.md`.
-2. Check `HANDOFF.md` for the latest dated work log.
-3. Record dataset facts in `DATA_AUDIT.md`.
-4. Record each training run in `EXPERIMENT_LOG.md`.
-5. Move final test results into `RESULTS_TRACKER.md`.
-6. Keep setup and reproduction steps current in `REPRODUCIBILITY.md`.
-7. Add only verified papers to `LITERATURE_REVIEW.md`.
+2. Use `../RUNBOOK.md` for the exact terminal workflow.
+3. Check `HANDOFF.md` for the latest dated work log.
+4. Record dataset facts in `DATA_AUDIT.md`.
+5. Record each training run in `EXPERIMENT_LOG.md`.
+6. Move final test results into `RESULTS_TRACKER.md`.
+7. Keep setup and reproduction steps current in `REPRODUCIBILITY.md`.
+8. Add only verified papers to `LITERATURE_REVIEW.md`.
 
 ## Documentation Principles
 
@@ -31,10 +32,10 @@ Recommended workflow:
 
 | File | Role |
 |---|---|
+| `../RUNBOOK.md` | Step-by-step terminal workflow for running the project without Codex |
 | `HANDOFF.md` | Dated summary of completed work, current status, and next tasks |
 | `REPRODUCIBILITY.md` | Environment, dependencies, seeds, commands, and replication checklist |
 | `DATA_AUDIT.md` | Dataset counts, image properties, split quality, leakage risks |
 | `EXPERIMENT_LOG.md` | Training run records and model-selection notes |
 | `RESULTS_TRACKER.md` | Evaluation metrics, confusion matrices, final comparison tables |
 | `LITERATURE_REVIEW.md` | Academic references and relevance notes |
-
