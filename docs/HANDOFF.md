@@ -35,6 +35,18 @@ This file is the dated high-level project handoff. Each entry should summarize w
 2. Select a small set of figures for slides: final metric comparison, confusion matrices, ROC curves, and dataset distribution.
 3. Continue literature review with verified sources only.
 
+### Draft Report Results Section Created
+
+- Added `docs/REPORT_RESULTS_SECTION.md`.
+- Contents:
+  - dataset summary and duplicate-audit interpretation;
+  - validation/model-selection narrative;
+  - final held-out CNN vs ResNet-50 results table;
+  - academic figure references and suggested captions;
+  - interpretation and limitations;
+  - short conclusion.
+- Use this file as the starting point for the final written report results section.
+
 ### Final Held-Out Test Evaluation Completed
 
 - Ran the one-time final test evaluation for the frozen ResNet-50 layer4 selection:

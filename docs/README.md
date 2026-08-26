@@ -18,8 +18,9 @@ Recommended workflow:
 6. Move final test results into `RESULTS_TRACKER.md`.
 7. Keep setup and reproduction steps current in `REPRODUCIBILITY.md`.
 8. Use `PRESENTATION_STORY.md` for report, slides, and viva narrative.
-9. Use `FIGURES_AND_TABLES.md` to track generated academic figures/tables.
-10. Add only verified papers to `LITERATURE_REVIEW.md`.
+9. Use `REPORT_RESULTS_SECTION.md` as the draft academic results section.
+10. Use `FIGURES_AND_TABLES.md` to track generated academic figures/tables.
+11. Add only verified papers to `LITERATURE_REVIEW.md`.
 
 ## Documentation Principles
 
@@ -41,5 +42,6 @@ Recommended workflow:
 | `EXPERIMENT_LOG.md` | Training run records and model-selection notes |
 | `RESULTS_TRACKER.md` | Evaluation metrics, confusion matrices, final comparison tables |
 | `FIGURES_AND_TABLES.md` | Generated academic figures/tables and regeneration command |
+| `REPORT_RESULTS_SECTION.md` | Draft academic results section with figure/table references |
 | `PRESENTATION_STORY.md` | Presentation-friendly story of what was done, why, how, results, and limitations |
 | `LITERATURE_REVIEW.md` | Academic references and relevance notes |
