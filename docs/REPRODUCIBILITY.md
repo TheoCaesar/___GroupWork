@@ -142,7 +142,8 @@ Evaluate final checkpoints:
 # Fine validation threshold sweep around the default operating region.
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val_fine_sweep --sweep-thresholds --threshold-start 0.35 --threshold-stop 0.55 --threshold-step 0.01
 
-# Final test evaluation. Model and threshold were frozen before this command.
+# Final ResNet-50 layer4 test evaluation.
+# This command was run once after the model and threshold were frozen.
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
 ```
 
@@ -163,5 +164,6 @@ Generate figures:
 - [x] Checkpoint paths recorded.
 - [x] Metric computation code documented.
 - [x] Exact duplicate hash audit completed.
-- [ ] Final test evaluation performed once per selected model.
+- [x] Final ResNet-50 layer4 test evaluation performed once after freezing model and threshold.
+- [ ] CNN final test evaluation performed, if required for final side-by-side comparison.
 - [ ] Final figures and tables traceable to saved result files.

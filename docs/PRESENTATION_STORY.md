@@ -78,7 +78,7 @@ The original validation split has only 16 images, which is too small for reliabl
 
 Why this matters:
 
-- The held-out `data/test` split remains untouched for final evaluation.
+- The held-out `data/test` split was kept untouched until the final frozen evaluation.
 - The derived validation set is large enough to compare models more reliably.
 - Stratification preserves the class imbalance pattern.
 
@@ -131,9 +131,9 @@ All reportable experiments used:
 
 The fine-tuned ResNet-50 used batch size `16` because the GPU has 4 GB VRAM.
 
-## Current Validation Results
+## Validation Results
 
-These are validation results only. They are not final test results.
+These validation results were used for model and threshold selection. They are not the final test results.
 
 | Run | Model | Best epoch | Accuracy | Recall | Specificity | F1 |
 |---|---|---:|---:|---:|---:|---:|
@@ -207,12 +207,40 @@ Presentation framing:
 
 The test set should estimate final generalization after all model-selection decisions are frozen. If we repeatedly check test results while choosing models or thresholds, the test set becomes part of the tuning process and the final result is less trustworthy.
 
-Current status:
+What we did:
 
 - Model selection is based on derived validation data.
 - Threshold analysis is based on derived validation data.
-- Final selected checkpoint and threshold are frozen before testing.
-- `data/test` remains reserved for final evaluation.
+- Final selected checkpoint and threshold were frozen before testing.
+- Final test evaluation was then run once for the frozen ResNet-50 layer4 selection.
+
+## Final Held-Out Test Result
+
+Final selected model:
+
+- Checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
+- Threshold: `0.45`
+- Test artifact: `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.8381 |
+| Precision | 0.7955 |
+| Recall/sensitivity | 0.9974 |
+| Specificity | 0.5726 |
+| F1 | 0.8851 |
+| ROC-AUC | 0.9788 |
+| TP | 389 |
+| TN | 134 |
+| FP | 100 |
+| FN | 1 |
+
+Interpretation:
+
+- The model missed only 1 pneumonia case on the held-out test set.
+- The chosen threshold successfully prioritized sensitivity.
+- The tradeoff was lower specificity: 100 normal images were predicted as pneumonia.
+- Final test performance is lower than validation performance, so the report should distinguish validation model selection from final generalization.
 
 ## Reproducibility Story
 
@@ -243,7 +271,8 @@ Suggested flow:
    - layer4 fine-tuned ResNet-50.
 8. Present validation results and confusion counts.
 9. Explain threshold analysis and why threshold `0.45` may be chosen.
-10. Close with limitations and next steps.
+10. Present the final held-out test result: high sensitivity, lower specificity.
+11. Close with limitations and next steps.
 
 ## Limitations To Mention
 
@@ -256,7 +285,6 @@ Suggested flow:
 
 ## Next Steps
 
-1. Run final test evaluation once using the frozen checkpoint and threshold.
-2. Update `docs/RESULTS_TRACKER.md` with final test metrics.
-3. Build report tables and presentation slides from saved artifacts.
-4. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.
+1. Decide whether CNN also needs a frozen final test evaluation for side-by-side final comparison.
+2. Build report tables and presentation slides from saved artifacts.
+3. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.

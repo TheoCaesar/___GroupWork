@@ -23,7 +23,7 @@ Latest validation artifacts:
 - `results/evaluations/resnet50_layer4_cuda_val/probabilities.csv`
 - `results/evaluations/resnet50_layer4_cuda_val_fine_sweep/metrics.json`
 
-Important: `data/test` is still untouched. Do not run test evaluation until the model and threshold are chosen.
+Important: `data/test` has now been used once for the frozen ResNet-50 layer4 final evaluation. Do not use that result to change the ResNet checkpoint or threshold.
 
 ## Frozen Final Selection
 
@@ -37,6 +37,26 @@ Frozen on: 2026-08-26
 | Basis | Best validation model; threshold `0.45` tied for best validation F1 and had zero validation false negatives |
 
 This was frozen before held-out test evaluation. Do not change the model or threshold after seeing test results.
+
+Final held-out test result for this frozen selection:
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.8381 |
+| Precision | 0.7955 |
+| Recall/sensitivity | 0.9974 |
+| Specificity | 0.5726 |
+| F1-score | 0.8851 |
+| ROC-AUC | 0.9788 |
+| TP | 389 |
+| TN | 134 |
+| FP | 100 |
+| FN | 1 |
+
+Artifacts:
+
+- `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
+- `results/evaluations/resnet50_layer4_cuda_test_t045/probabilities.csv`
 
 ## Current Best Validation Model
 
@@ -231,7 +251,7 @@ Do not use `data/test` to choose the threshold.
 
 ## Final Test Evaluation
 
-The model and threshold are now frozen. Run this once for the final selected model/threshold:
+The model and threshold were frozen, and this command has already been run once for the final selected model/threshold:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
@@ -253,10 +273,10 @@ Example with threshold `0.45`:
 
 After final test evaluation, update:
 
-- `docs/RESULTS_TRACKER.md`
-- `docs/EXPERIMENT_LOG.md`
-- `docs/HANDOFF.md`
-- `PROJECT_CONTEXT.md`
+- `docs/RESULTS_TRACKER.md` - done for ResNet-50 layer4
+- `docs/EXPERIMENT_LOG.md` - done for ResNet-50 layer4
+- `docs/HANDOFF.md` - done for ResNet-50 layer4
+- `PROJECT_CONTEXT.md` - done for ResNet-50 layer4
 
 Frozen final test command:
 
@@ -275,7 +295,7 @@ git status --short
 Suggested commit message for the current work:
 
 ```text
-Document dataset audit and freeze final evaluation settings
+Document dataset audit and final ResNet test results
 ```
 
 More detailed alternative:
@@ -301,7 +321,7 @@ If tokens run out:
 - Read the newest dated section in `docs/HANDOFF.md`.
 - Use this runbook for commands.
 - Use `docs/EXPERIMENT_LOG.md` for model results.
-- Keep `data/test` untouched until final evaluation.
+- Do not use final test results to change already-frozen model or threshold decisions.
 
 ## Common Problems
 

@@ -86,26 +86,26 @@ Completed:
 - Presentation narrative started in `docs/PRESENTATION_STORY.md`.
 - Full hash/verify dataset audit completed; no cross-split exact duplicate leakage detected.
 - Final model and threshold frozen before held-out test evaluation.
+- One-time final held-out test evaluation completed for frozen ResNet-50 layer4 model at threshold 0.45.
 
 Not yet completed:
 
 - Near-duplicate or patient-level overlap audit
-- Final held-out test evaluation
+- CNN held-out test evaluation, if the report requires final test comparison for both model families
 - Literature review
 - Final report
 - Presentation/viva preparation
 
 ## Immediate Next Step
 
-Run the final held-out test evaluation once using the frozen model and threshold.
+Decide whether to run held-out test evaluation for the CNN baseline for direct final comparison, then prepare final tables/figures and narrative.
 
 Expected work:
 
-1. Use frozen checkpoint `checkpoints/resnet50_layer4_cuda_best.pt`.
-2. Use frozen threshold `0.45`.
-3. Run final evaluation on `data/test` exactly once for this selected model/threshold.
-4. Record final test results in `docs/RESULTS_TRACKER.md`.
-5. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
+1. Use the saved final ResNet-50 test result from `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`.
+2. If final CNN comparison is required, freeze its threshold/model before evaluating it on `data/test`.
+3. Update report tables and slides from `docs/RESULTS_TRACKER.md`.
+4. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
 
 Latest reportable validation result:
 
@@ -126,7 +126,14 @@ Current validation interpretation:
 - Recommended validation-selected threshold: 0.45.
 - Frozen final selection: `checkpoints/resnet50_layer4_cuda_best.pt` with threshold 0.45.
 - Exact duplicate hash audit found 30 duplicate groups and 62 images, but 0 duplicate groups crossing train/validation/test splits.
-- These are validation results only; the held-out test set is still untouched.
+
+Final held-out test result for frozen ResNet-50 layer4 at threshold 0.45:
+
+| Accuracy | Precision | Recall/sensitivity | Specificity | F1-score | ROC-AUC | TP | TN | FP | FN |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.8381 | 0.7955 | 0.9974 | 0.5726 | 0.8851 | 0.9788 | 389 | 134 | 100 | 1 |
+
+Interpretation: the frozen model missed only 1 pneumonia case on the held-out test set, but this sensitivity came with a specificity tradeoff: 100 normal images were predicted as pneumonia.
 
 ## Documentation Map
 

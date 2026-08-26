@@ -4,6 +4,35 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Final Held-Out Test Evaluation Completed
+
+- Ran the one-time final test evaluation for the frozen ResNet-50 layer4 selection:
+  - command: `.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities`
+  - checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
+  - threshold: 0.45
+  - split: `data/test`
+  - metrics: `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
+  - probabilities: `results/evaluations/resnet50_layer4_cuda_test_t045/probabilities.csv`
+- Final test metrics:
+  - accuracy: 0.8381
+  - precision: 0.7955
+  - recall/sensitivity: 0.9974
+  - specificity: 0.5726
+  - F1-score: 0.8851
+  - ROC-AUC: 0.9788
+  - confusion counts: TP 389, TN 134, FP 100, FN 1
+- Interpretation:
+  - The model achieved extremely high held-out pneumonia recall, missing only 1 pneumonia image.
+  - The main tradeoff is lower specificity, with 100 normal test images predicted as pneumonia.
+  - This is consistent with the threshold decision to prioritize avoiding false negatives.
+  - The validation-to-test drop should be discussed honestly in the final presentation/report.
+
+### Next Recommended Work
+
+1. Decide whether the final report needs CNN held-out test evaluation for direct final comparison.
+2. If CNN test evaluation is needed, freeze its checkpoint/threshold before running it.
+3. Build final result tables and presentation figures from saved artifacts.
+
 ### Final Model And Threshold Frozen
 
 - Frozen selected checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
@@ -13,8 +42,7 @@ This file is the dated high-level project handoff. Each entry should summarize w
   - Threshold `0.45` tied for best validation F1 in the fine sweep and produced zero validation false negatives.
   - The decision was made before held-out test evaluation.
 - Next action:
-  - Run final test evaluation once with the frozen selection:
-    `.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities`
+  - Completed final test evaluation with the frozen selection; see `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`.
 
 ### Hash/Verify Dataset Audit Completed
 
@@ -39,9 +67,9 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ### Next Recommended Work
 
-1. Run final test evaluation once with frozen checkpoint `checkpoints/resnet50_layer4_cuda_best.pt` and threshold `0.45`.
-2. Record final test metrics in `docs/RESULTS_TRACKER.md`.
-3. Update the final report/presentation tables from saved artifacts.
+1. Use the saved final test metrics in `docs/RESULTS_TRACKER.md`.
+2. Update the final report/presentation tables from saved artifacts.
+3. Decide whether CNN also needs one frozen final test evaluation for side-by-side final comparison.
 
 ### Evaluation Tooling and Validation Analysis Added
 

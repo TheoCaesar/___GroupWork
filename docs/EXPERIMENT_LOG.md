@@ -110,7 +110,33 @@ Notes:
 - Fine sweep from 0.35 to 0.55 in 0.01 steps found thresholds 0.43, 0.44, and 0.45 tie for best validation F1 at 0.9949, with TP 581, TN 195, FP 6, FN 0.
 - Recommended validation-selected threshold: 0.45.
 - Final selection frozen on 2026-08-26: use `checkpoints/resnet50_layer4_cuda_best.pt` with threshold 0.45 for the one-time held-out test evaluation.
-- The held-out test set remains untouched.
+- One-time held-out test evaluation completed after freezing the checkpoint and threshold.
+
+Final held-out test result at threshold 0.45:
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.8381 |
+| Precision | 0.7955 |
+| Recall/sensitivity | 0.9974 |
+| Specificity | 0.5726 |
+| F1-score | 0.8851 |
+| ROC-AUC | 0.9788 |
+| TP | 389 |
+| TN | 134 |
+| FP | 100 |
+| FN | 1 |
+
+Final test artifacts:
+
+- `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
+- `results/evaluations/resnet50_layer4_cuda_test_t045/probabilities.csv`
+
+Final test interpretation:
+
+- The model missed only 1 pneumonia case on the held-out test set.
+- The selected sensitivity-prioritizing threshold produced 100 false positives, so specificity is the main weakness.
+- Final test performance is lower than validation performance; report this as a generalization tradeoff rather than presenting validation numbers as final performance.
 
 ### Experiment ID: `resnet50_frozen_cuda`
 
