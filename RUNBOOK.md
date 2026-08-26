@@ -25,6 +25,19 @@ Latest validation artifacts:
 
 Important: `data/test` is still untouched. Do not run test evaluation until the model and threshold are chosen.
 
+## Frozen Final Selection
+
+Frozen on: 2026-08-26
+
+| Item | Selection |
+|---|---|
+| Checkpoint | `checkpoints/resnet50_layer4_cuda_best.pt` |
+| Model | Fine-tuned ResNet-50 layer4 |
+| Threshold | `0.45` |
+| Basis | Best validation model; threshold `0.45` tied for best validation F1 and had zero validation false negatives |
+
+This was frozen before held-out test evaluation. Do not change the model or threshold after seeing test results.
+
 ## Current Best Validation Model
 
 Run ID: `resnet50_layer4_cuda`
@@ -202,23 +215,29 @@ Run a fine validation threshold sweep:
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val_fine_sweep --sweep-thresholds --threshold-start 0.35 --threshold-stop 0.55 --threshold-step 0.01
 ```
 
-Use validation results to choose the final model and threshold.
+The validation results have now been used to freeze the final model and threshold.
 
 ## Choose Final Threshold
 
-Recommended decision process:
+Decision process used:
 
 1. Start with threshold `0.50` because it is the standard default.
 2. Compare with threshold `0.45` because it achieved zero validation false negatives in the coarse sweep.
 3. Use the fine sweep result: thresholds `0.43`, `0.44`, and `0.45` tied for best validation F1 and zero false negatives.
-4. Recommended threshold for final evaluation: `0.45`, unless the team chooses default `0.50` for simplicity.
-5. Document the chosen threshold in `docs/HANDOFF.md`, `docs/EXPERIMENT_LOG.md`, and `PROJECT_CONTEXT.md`.
+4. Frozen threshold for final evaluation: `0.45`.
+5. Documented the chosen threshold in `docs/HANDOFF.md`, `docs/EXPERIMENT_LOG.md`, and `PROJECT_CONTEXT.md`.
 
 Do not use `data/test` to choose the threshold.
 
 ## Final Test Evaluation
 
-Only run this after the model and threshold are frozen.
+The model and threshold are now frozen. Run this once for the final selected model/threshold:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
+```
+
+Historical alternatives are shown below for transparency, but do not use them to tune after seeing test results.
 
 Example with threshold `0.50`:
 
@@ -239,7 +258,7 @@ After final test evaluation, update:
 - `docs/HANDOFF.md`
 - `PROJECT_CONTEXT.md`
 
-Current planned final test command if the team freezes the validation-selected threshold `0.45`:
+Frozen final test command:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
@@ -256,7 +275,7 @@ git status --short
 Suggested commit message for the current work:
 
 ```text
-Add evaluator, runbook, and dataset audit documentation
+Document dataset audit and freeze final evaluation settings
 ```
 
 More detailed alternative:

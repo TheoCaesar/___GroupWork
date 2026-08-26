@@ -4,6 +4,18 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Final Model And Threshold Frozen
+
+- Frozen selected checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
+- Frozen selected threshold: `0.45`
+- Basis for selection:
+  - This checkpoint was the strongest validation model among the reportable runs.
+  - Threshold `0.45` tied for best validation F1 in the fine sweep and produced zero validation false negatives.
+  - The decision was made before held-out test evaluation.
+- Next action:
+  - Run final test evaluation once with the frozen selection:
+    `.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities`
+
 ### Hash/Verify Dataset Audit Completed
 
 - Ran the full dataset audit with SHA-256 exact duplicate detection and Pillow verification:
@@ -27,10 +39,9 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ### Next Recommended Work
 
-1. Confirm final model: `checkpoints/resnet50_layer4_cuda_best.pt`.
-2. Confirm final threshold: validation-selected `0.45`, unless the team chooses default `0.50` for simplicity.
-3. Run final test evaluation once with the frozen model and threshold.
-4. Record final test metrics in `docs/RESULTS_TRACKER.md`.
+1. Run final test evaluation once with frozen checkpoint `checkpoints/resnet50_layer4_cuda_best.pt` and threshold `0.45`.
+2. Record final test metrics in `docs/RESULTS_TRACKER.md`.
+3. Update the final report/presentation tables from saved artifacts.
 
 ### Evaluation Tooling and Validation Analysis Added
 
@@ -70,10 +81,9 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ### Next Recommended Work
 
-1. Confirm with the team whether final test evaluation should use threshold 0.45 or default threshold 0.50.
-2. Once model and threshold are frozen, run final evaluation on `data/test` exactly once per selected model.
-3. Record final test metrics in `docs/RESULTS_TRACKER.md`.
-4. Treat near-duplicate or patient-level overlap checks as optional extra rigor if time allows.
+1. Run final evaluation on `data/test` exactly once with frozen threshold 0.45.
+2. Record final test metrics in `docs/RESULTS_TRACKER.md`.
+3. Treat near-duplicate or patient-level overlap checks as optional extra rigor if time allows.
 
 ### Full Fine-Tuned ResNet-50 Layer4 Completed
 

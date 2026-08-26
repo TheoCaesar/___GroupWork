@@ -177,6 +177,12 @@ Recommended validation-selected threshold:
 
 - `0.45`
 
+Frozen final selection:
+
+- Checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
+- Threshold: `0.45`
+- This decision was made before held-out test evaluation.
+
 Threshold `0.45` validation behavior:
 
 | Metric | Value |
@@ -205,6 +211,7 @@ Current status:
 
 - Model selection is based on derived validation data.
 - Threshold analysis is based on derived validation data.
+- Final selected checkpoint and threshold are frozen before testing.
 - `data/test` remains reserved for final evaluation.
 
 ## Reproducibility Story
@@ -249,8 +256,7 @@ Suggested flow:
 
 ## Next Steps
 
-1. Freeze the selected model and threshold.
-2. Run final test evaluation once.
-3. Update `docs/RESULTS_TRACKER.md` with final test metrics.
-4. Build report tables and presentation slides from saved artifacts.
-5. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.
+1. Run final test evaluation once using the frozen checkpoint and threshold.
+2. Update `docs/RESULTS_TRACKER.md` with final test metrics.
+3. Build report tables and presentation slides from saved artifacts.
+4. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.

@@ -109,6 +109,7 @@ Notes:
 - Fine validation sweep artifacts were saved under `results/evaluations/resnet50_layer4_cuda_val_fine_sweep/`.
 - Fine sweep from 0.35 to 0.55 in 0.01 steps found thresholds 0.43, 0.44, and 0.45 tie for best validation F1 at 0.9949, with TP 581, TN 195, FP 6, FN 0.
 - Recommended validation-selected threshold: 0.45.
+- Final selection frozen on 2026-08-26: use `checkpoints/resnet50_layer4_cuda_best.pt` with threshold 0.45 for the one-time held-out test evaluation.
 - The held-out test set remains untouched.
 
 ### Experiment ID: `resnet50_frozen_cuda`
