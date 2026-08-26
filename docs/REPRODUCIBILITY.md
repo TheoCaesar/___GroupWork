@@ -9,11 +9,11 @@ This document records everything needed to rerun the project and explain how res
 | Item | Value |
 |---|---|
 | Operating system | Windows |
-| Python version | 3.12.13 in bundled runtime; local `.venv` created from this runtime |
-| PyTorch version | TBD |
-| Torchvision version | TBD |
-| CUDA available | TBD |
-| GPU model | TBD |
+| Python version | 3.12.13 in project `.venv` |
+| PyTorch version | 2.11.0+cu128 |
+| Torchvision version | 0.26.0+cu128 |
+| CUDA available | True |
+| GPU model | NVIDIA T600 Laptop GPU |
 | CPU model | TBD |
 | RAM | TBD |
 
@@ -75,15 +75,16 @@ Record the final setup commands here once the code environment is created.
 ```powershell
 & 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m venv .\.venv
 & '.\.venv\Scripts\python.exe' -m ensurepip --upgrade
+& '.\.venv\Scripts\python.exe' -m pip install --upgrade pip
 & '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
+& '.\.venv\Scripts\python.exe' -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 ```
 
-Dependency install status as of 2026-08-25:
+Dependency install status as of 2026-08-26:
 
-- `.venv` exists.
-- `PIL 12.3.0` and `numpy 2.5.2` import successfully.
-- `torch` is not installed.
-- The full `pip install -r requirements.txt` command was attempted with network approval but stalled during installation before PyTorch was available.
+- `.venv` exists and imports required dependencies successfully.
+- Training environment has CUDA available.
+- ResNet-50 ImageNet weights have been downloaded to the local torch cache.
 
 ## Main Commands
 
@@ -96,13 +97,13 @@ Dataset audit:
 Train CNN baseline:
 
 ```powershell
-& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m src.train --model cnn
+.\.venv\Scripts\python.exe -m src.train --model cnn
 ```
 
 Train ResNet-50:
 
 ```powershell
-& 'C:\Users\nexa\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m src.train --model resnet50_frozen
+.\.venv\Scripts\python.exe -m src.train --model resnet50_frozen
 ```
 
 Evaluate final checkpoints:
@@ -122,7 +123,7 @@ Generate figures:
 - [x] Dataset location documented.
 - [x] Fast dataset audit completed.
 - [x] Validation strategy documented.
-- [x] Dependencies recorded.
+- [x] Dependencies pinned or recorded.
 - [x] Seeds recorded for split generation.
 - [ ] Training commands recorded.
 - [ ] Checkpoint paths recorded.

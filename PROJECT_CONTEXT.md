@@ -1,6 +1,6 @@
 # Project Context: Pneumonia Detection from Chest X-Rays
 
-Last updated: 2026-08-25
+Last updated: 2026-08-26
 
 ## Purpose of This File
 
@@ -73,7 +73,9 @@ Completed:
 - Fast Phase 2 dataset audit completed and documented.
 - Stratified train/validation split created from `data/train`.
 - Initial PyTorch project structure and data/model scaffolding created.
-- Local `.venv` created, but PyTorch installation did not complete.
+- Project `.venv` dependencies installed and verified with CUDA-enabled PyTorch.
+- CNN and frozen ResNet-50 loader/model dry runs passed on GPU.
+- ImageNet ResNet-50 weights downloaded to the local torch cache.
 
 Not yet completed:
 
@@ -87,14 +89,14 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Complete PyTorch/torchvision installation, then verify the data loaders and model dry runs.
+Implement the full training loop with validation metrics and checkpointing.
 
 Expected work:
 
-1. Install dependencies from `requirements.txt`.
-2. Run `python -m src.train --model cnn`.
-3. Run `python -m src.train --model resnet50_frozen`.
-4. Implement full training loop with validation metrics and checkpointing.
+1. Extend `src/train.py` from dry-run mode into actual training.
+2. Track validation accuracy, recall/sensitivity, specificity, F1-score, and loss.
+3. Save best checkpoints using validation performance.
+4. Record CNN and ResNet parameter counts in the experiment log.
 5. Keep `data/test` untouched until final evaluation.
 
 ## Documentation Map

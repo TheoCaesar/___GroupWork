@@ -2,6 +2,88 @@
 
 This file is the dated high-level project handoff. Each entry should summarize what changed, what evidence was produced, and what should happen next.
 
+## 2026-08-26
+
+### Work Completed
+
+- Verified the project `.venv` after user completed `pip install -r requirements.txt`.
+- Confirmed dependency versions:
+  - Python 3.14.7
+  - `torch 2.13.0+cpu`
+  - `torchvision 0.28.0+cpu`
+  - `PIL 12.3.0`
+  - `numpy 2.5.2`
+  - `scikit-learn 1.9.0`
+  - `matplotlib 3.11.1`
+  - `tqdm 4.70.0`
+- Confirmed CUDA is not available, so training will run on CPU unless a different environment is used.
+- Ran CNN loader/model dry check:
+  - device: CPU
+  - train batches: 139
+  - validation batches: 25
+  - trainable parameters: 389,890
+  - input batch shape: `(32, 3, 224, 224)`
+  - output logit shape: `(32, 2)`
+- Downloaded ImageNet ResNet-50 pretrained weights from PyTorch.
+- Ran frozen ResNet-50 loader/model dry check:
+  - device: CPU
+  - train batches: 139
+  - validation batches: 25
+  - trainable parameters: 4,098
+  - input batch shape: `(32, 3, 224, 224)`
+  - output logit shape: `(32, 2)`
+
+### Current Project State
+
+- Dependencies are installed and import correctly.
+- Dataset loading, preprocessing, augmentation, CNN baseline, and frozen ResNet-50 definitions are verified at dry-run level.
+- Full training loop is still not implemented.
+- No experimental training results exist yet.
+- The test set remains untouched.
+
+### Next Recommended Work
+
+1. Implement the full training loop in `src/train.py`.
+2. Add validation metric calculation using `src/metrics.py`.
+3. Save best checkpoints under `checkpoints/`.
+4. Write per-epoch logs under `results/`.
+5. Start with a short CPU smoke training run before launching full experiments.
+
+## 2026-08-26 GPU Update
+
+### Work Completed
+
+- Recreated `.venv` with Python 3.12.13.
+- Installed CUDA-enabled PyTorch:
+  - `torch 2.11.0+cu128`
+  - `torchvision 0.26.0+cu128`
+  - `torch.version.cuda = 12.8`
+- Verified CUDA availability:
+  - `torch.cuda.is_available() = True`
+  - device: `NVIDIA T600 Laptop GPU`
+  - GPU memory: 4 GB according to `nvidia-smi`
+- Re-ran CNN dry check on CUDA:
+  - device: CUDA
+  - train batches: 139
+  - validation batches: 25
+  - trainable parameters: 389,890
+  - input batch shape: `(32, 3, 224, 224)`
+  - output logit shape: `(32, 2)`
+- Re-ran frozen ResNet-50 dry check on CUDA:
+  - device: CUDA
+  - train batches: 139
+  - validation batches: 25
+  - trainable parameters: 4,098
+  - input batch shape: `(32, 3, 224, 224)`
+  - output logit shape: `(32, 2)`
+- Updated `requirements.txt` to exclude `torch` and `torchvision`, because PyTorch should be installed separately with the CUDA wheel index.
+
+### Notes
+
+- Batch size 32 passes for dry forward checks on the frozen ResNet-50.
+- During actual training, if GPU memory errors occur, reduce batch size to 16 or 8.
+- The next task remains implementing the full training loop with checkpointing and validation metrics.
+
 ## 2026-08-25
 
 ### Work Completed
