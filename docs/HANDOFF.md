@@ -4,6 +4,68 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Full Frozen ResNet-50 Completed
+
+- Ran the full reportable frozen ResNet-50 transfer-learning experiment:
+  - command: `python -m src.train --model resnet50_frozen --run-id resnet50_frozen_cuda`
+  - run ID: `resnet50_frozen_cuda`
+  - device: CUDA, `NVIDIA T600 Laptop GPU`
+  - split: `results/splits/train_val_split_seed42.json`
+  - trainable parameters: 4,098
+  - checkpoint: `checkpoints/resnet50_frozen_cuda_best.pt`
+  - logs: `results/runs/resnet50_frozen_cuda/`
+- Best validation checkpoint:
+  - best epoch: 10
+  - selection metric: validation F1
+  - validation loss: 0.1360
+  - accuracy: 0.9514
+  - precision: 0.9755
+  - recall/sensitivity: 0.9587
+  - specificity: 0.9303
+  - F1-score: 0.9670
+  - confusion counts: TP 557, TN 187, FP 14, FN 24
+- Comparison against CNN baseline on the same split:
+  - `cnn_baseline_cuda` validation F1: 0.9738; recall/sensitivity: 0.9897; specificity: 0.8756
+  - `resnet50_frozen_cuda` validation F1: 0.9670; recall/sensitivity: 0.9587; specificity: 0.9303
+  - CNN currently leads on validation F1 and pneumonia recall.
+  - Frozen ResNet-50 currently leads on precision and specificity.
+- Important interpretation:
+  - These are validation results only.
+  - The final test set remains untouched.
+  - A fine-tuned ResNet-50 layer4 run is the most direct next comparison if compute allows.
+
+### Next Recommended Work
+
+1. Run a controlled `resnet50_layer4` fine-tuning experiment, likely with batch size 16 or 8 because the GPU has 4 GB VRAM.
+2. Compare validation metrics across CNN, frozen ResNet-50, and fine-tuned ResNet-50.
+3. Consider threshold analysis for the leading validation model to balance pneumonia recall and specificity.
+4. Only after model selection, run final evaluation on `data/test`.
+
+### Full CNN Baseline Completed
+
+- Ran the first full reportable CNN baseline experiment:
+  - command: `python -m src.train --model cnn --run-id cnn_baseline_cuda`
+  - run ID: `cnn_baseline_cuda`
+  - device: CUDA, `NVIDIA T600 Laptop GPU`
+  - split: `results/splits/train_val_split_seed42.json`
+  - trainable parameters: 389,890
+  - checkpoint: `checkpoints/cnn_baseline_cuda_best.pt`
+  - logs: `results/runs/cnn_baseline_cuda/`
+- Best validation checkpoint:
+  - best epoch: 10
+  - selection metric: validation F1
+  - validation loss: 0.1192
+  - accuracy: 0.9604
+  - precision: 0.9583
+  - recall/sensitivity: 0.9897
+  - specificity: 0.8756
+  - F1-score: 0.9738
+  - confusion counts: TP 575, TN 176, FP 25, FN 6
+- Important interpretation:
+  - These are validation results only.
+  - The final test set remains untouched.
+  - CNN validation behavior showed threshold-sensitive swings across epochs, so later threshold analysis may be useful.
+
 ### Work Completed
 
 - Verified the project `.venv` after user completed `pip install -r requirements.txt`.

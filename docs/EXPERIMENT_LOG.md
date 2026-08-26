@@ -1,6 +1,6 @@
 # Experiment Log
 
-Last updated: 2026-08-24
+Last updated: 2026-08-26
 
 Record every meaningful training run here. Include failed runs if they reveal useful implementation or methodological information.
 
@@ -56,7 +56,103 @@ Notes:
 
 ## Completed Experiments
 
-No reportable model-training experiments yet.
+### Experiment ID: `resnet50_frozen_cuda`
+
+| Field | Value |
+|---|---|
+| Date | 2026-08-26 |
+| Model | ImageNet-pretrained ResNet-50 with frozen backbone |
+| Purpose | Transfer-learning comparison against the CNN baseline on the derived train/validation split |
+| Dataset split | `results/splits/train_val_split_seed42.json` |
+| Input size | 224 x 224 |
+| Preprocessing | Convert to RGB, resize, ImageNet normalization |
+| Augmentation | Mild rotation, translation, and scale on training only |
+| Class imbalance strategy | None |
+| Loss function | Cross entropy |
+| Optimizer | AdamW |
+| Learning rate | 0.001 |
+| Weight decay | 0.0001 |
+| Batch size | 32 |
+| Epochs | 15 maximum |
+| Early stopping | Patience 5 on validation F1 |
+| Seed | 42 |
+| Device | CUDA: NVIDIA T600 Laptop GPU |
+| Trainable parameters | 4,098 |
+| Checkpoint path | `checkpoints/resnet50_frozen_cuda_best.pt` |
+| Log/result path | `results/runs/resnet50_frozen_cuda/` |
+
+Best validation result:
+
+| Metric | Value |
+|---|---:|
+| Best epoch | 10 |
+| Validation loss | 0.1360 |
+| Accuracy | 0.9514 |
+| Precision | 0.9755 |
+| Recall/sensitivity | 0.9587 |
+| Specificity | 0.9303 |
+| F1-score | 0.9670 |
+| TP | 557 |
+| TN | 187 |
+| FP | 14 |
+| FN | 24 |
+| ROC-AUC | Not computed yet |
+
+Notes:
+
+- These are validation metrics from the derived validation split, not final test metrics.
+- The model was selected by validation F1.
+- Training reached epoch 15 and stopped after 5 epochs without improving beyond epoch 10.
+- Compared with `cnn_baseline_cuda`, frozen ResNet-50 had lower validation F1 and lower pneumonia recall, but higher specificity and precision on the selected checkpoint.
+
+### Experiment ID: `cnn_baseline_cuda`
+
+| Field | Value |
+|---|---|
+| Date | 2026-08-26 |
+| Model | Simple CNN baseline |
+| Purpose | First full reportable baseline training run on the derived train/validation split |
+| Dataset split | `results/splits/train_val_split_seed42.json` |
+| Input size | 224 x 224 |
+| Preprocessing | Convert to RGB, resize, ImageNet normalization |
+| Augmentation | Mild rotation, translation, and scale on training only |
+| Class imbalance strategy | None |
+| Loss function | Cross entropy |
+| Optimizer | AdamW |
+| Learning rate | 0.001 |
+| Weight decay | 0.0001 |
+| Batch size | 32 |
+| Epochs | 15 maximum |
+| Early stopping | Patience 5 on validation F1 |
+| Seed | 42 |
+| Device | CUDA: NVIDIA T600 Laptop GPU |
+| Trainable parameters | 389,890 |
+| Checkpoint path | `checkpoints/cnn_baseline_cuda_best.pt` |
+| Log/result path | `results/runs/cnn_baseline_cuda/` |
+
+Best validation result:
+
+| Metric | Value |
+|---|---:|
+| Best epoch | 10 |
+| Validation loss | 0.1192 |
+| Accuracy | 0.9604 |
+| Precision | 0.9583 |
+| Recall/sensitivity | 0.9897 |
+| Specificity | 0.8756 |
+| F1-score | 0.9738 |
+| TP | 575 |
+| TN | 176 |
+| FP | 25 |
+| FN | 6 |
+| ROC-AUC | Not computed yet |
+
+Notes:
+
+- These are validation metrics from the derived validation split, not final test metrics.
+- The model was selected by validation F1.
+- Training reached epoch 15 and stopped after 5 epochs without improving beyond epoch 10.
+- Validation behavior was somewhat unstable across epochs, with several swings between high recall/low specificity and high specificity/lower recall. Threshold analysis or calibration may be useful after comparing against ResNet-50.
 
 ## Smoke Checks
 

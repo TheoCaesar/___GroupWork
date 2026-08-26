@@ -78,26 +78,42 @@ Completed:
 - ImageNet ResNet-50 weights downloaded to the local torch cache.
 - Full training loop implemented.
 - CUDA smoke training checks passed for CNN and frozen ResNet-50.
+- Full CNN baseline training completed on CUDA.
+- Full frozen ResNet-50 transfer-learning experiment completed on CUDA.
 
 Not yet completed:
 
 - Exact duplicate or near-duplicate audit
-- Training/evaluation execution
-- Experiment execution
+- Fine-tuned ResNet-50 experiment
+- Final held-out test evaluation
 - Literature review
 - Final report
 - Presentation/viva preparation
 
 ## Immediate Next Step
 
-Run the first full training experiments.
+Run a controlled fine-tuned ResNet-50 validation experiment if compute allows.
 
 Expected work:
 
-1. Train the CNN baseline on the full derived train split.
-2. Train the frozen ResNet-50 model on the same split.
+1. Train `resnet50_layer4` on the same derived split used by the CNN and frozen ResNet-50 runs.
+2. Use a smaller batch size if GPU memory is tight, likely 16 or 8 on the 4 GB NVIDIA T600 Laptop GPU.
 3. Compare validation metrics before using the test set.
-4. Keep `data/test` untouched until final evaluation.
+4. Decide whether threshold analysis or class-weighted loss is needed.
+5. Keep `data/test` untouched until final evaluation.
+
+Latest reportable validation result:
+
+| Run | Model | Best epoch | Accuracy | Recall/sensitivity | Specificity | F1-score | Checkpoint |
+|---|---|---:|---:|---:|---:|---:|---|
+| `cnn_baseline_cuda` | Simple CNN | 10 | 0.9604 | 0.9897 | 0.8756 | 0.9738 | `checkpoints/cnn_baseline_cuda_best.pt` |
+| `resnet50_frozen_cuda` | Frozen ResNet-50 | 10 | 0.9514 | 0.9587 | 0.9303 | 0.9670 | `checkpoints/resnet50_frozen_cuda_best.pt` |
+
+Current validation interpretation:
+
+- CNN currently leads on validation F1 and pneumonia recall.
+- Frozen ResNet-50 currently leads on precision and specificity.
+- These are validation results only; the held-out test set is still untouched.
 
 ## Documentation Map
 
