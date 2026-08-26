@@ -154,7 +154,7 @@ Evaluate final checkpoints:
 Generate figures:
 
 ```powershell
-# TBD
+.\.venv\Scripts\python.exe .\scripts\generate_academic_artifacts.py
 ```
 
 ## Reproduction Checklist
@@ -170,4 +170,4 @@ Generate figures:
 - [x] Exact duplicate hash audit completed.
 - [x] Final ResNet-50 layer4 test evaluation performed once after freezing model and threshold.
 - [x] CNN final test evaluation performed once after freezing model and threshold.
-- [ ] Final figures and tables traceable to saved result files.
+- [x] Final figures and tables traceable to saved result files.

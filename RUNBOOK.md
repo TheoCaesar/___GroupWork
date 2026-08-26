@@ -312,6 +312,21 @@ Frozen ResNet-50 final test command:
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
 ```
 
+## Generate Academic Figures And Tables
+
+Run:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\generate_academic_artifacts.py
+```
+
+Outputs:
+
+- `results/figures/`
+- `results/tables/`
+
+Use `docs/FIGURES_AND_TABLES.md` for the artifact inventory and academic-use notes.
+
 ## What To Commit
 
 Check status:
@@ -323,7 +338,7 @@ git status --short
 Suggested commit message for the current work:
 
 ```text
-Document dataset audit and final model comparison
+Add academic figures and final result tables
 ```
 
 More detailed alternative:

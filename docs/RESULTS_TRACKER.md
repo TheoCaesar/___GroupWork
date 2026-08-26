@@ -55,13 +55,15 @@ Required interpretation:
 - Were there tradeoffs between sensitivity and specificity? Yes: both models prioritized sensitivity, but ResNet-50 had a better sensitivity/specificity balance.
 - Are results stable enough to support the conclusion? The validation-to-test drop means conclusions should be cautious, but the final test comparison supports ResNet-50 as the stronger model.
 
-## Figures to Produce
+## Figures Produced
 
-- [ ] Dataset distribution chart.
-- [ ] CNN training/validation loss curve.
-- [ ] CNN training/validation accuracy curve.
-- [ ] ResNet-50 training/validation loss curve.
-- [ ] ResNet-50 training/validation accuracy curve.
-- [ ] CNN confusion matrix.
-- [ ] ResNet-50 confusion matrix.
+- [x] Dataset distribution chart: `results/figures/dataset_distribution_original.png`
+- [x] Derived split distribution chart: `results/figures/dataset_distribution_derived_split.png`
+- [x] CNN/ResNet training-validation loss curve: `results/figures/training_validation_loss.png`
+- [x] CNN/ResNet validation accuracy curve: `results/figures/training_validation_accuracy.png`
+- [x] CNN/ResNet validation F1 curve: `results/figures/validation_f1_by_epoch.png`
+- [x] CNN confusion matrix: `results/figures/confusion_matrix_cnn.png`
+- [x] ResNet-50 confusion matrix: `results/figures/confusion_matrix_resnet50_layer4.png`
+- [x] Final metric comparison: `results/figures/final_test_metrics_comparison.png`
+- [x] Final ROC curves: `results/figures/final_test_roc_curves.png`
 - [ ] Optional Grad-CAM examples.

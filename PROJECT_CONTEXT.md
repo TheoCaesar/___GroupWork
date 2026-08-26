@@ -88,23 +88,24 @@ Completed:
 - Final model and threshold frozen before held-out test evaluation.
 - One-time final held-out test evaluation completed for frozen ResNet-50 layer4 model at threshold 0.45.
 - One-time final held-out test evaluation completed for frozen CNN baseline at threshold 0.50.
+- Academic-style figures and final metric tables generated from saved artifacts.
 
 Not yet completed:
 
 - Near-duplicate or patient-level overlap audit
 - Literature review
 - Final report
-- Presentation/viva preparation
+- Presentation/viva slide assembly
 
 ## Immediate Next Step
 
-Prepare final tables/figures and narrative from the completed held-out CNN vs ResNet-50 comparison.
+Use the generated figures/tables to assemble the final report and presentation.
 
 Expected work:
 
 1. Use the saved final ResNet-50 test result from `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`.
 2. Use the saved final CNN test result from `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`.
-3. Update report tables and slides from `docs/RESULTS_TRACKER.md`.
+3. Use figures from `results/figures/` and tables from `results/tables/`.
 4. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
 
 Latest reportable validation result:
@@ -155,5 +156,6 @@ Interpretation: both models tied on pneumonia recall and false negatives, but Re
 | `docs/DATA_AUDIT.md` | Dataset inspection results and split decisions |
 | `docs/EXPERIMENT_LOG.md` | Record of model runs and hyperparameters |
 | `docs/RESULTS_TRACKER.md` | Final metrics, confusion matrices, and result tables |
+| `docs/FIGURES_AND_TABLES.md` | Academic figure/table inventory and regeneration command |
 | `docs/LITERATURE_REVIEW.md` | Verified academic sources and notes |
 | `docs/PRESENTATION_STORY.md` | Presentation/viva narrative: what was done, why, how, results, and limitations |

@@ -4,6 +4,37 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Academic Figures And Tables Generated
+
+- Added `scripts/generate_academic_artifacts.py` to regenerate academic-style outputs from saved project artifacts.
+- Ran:
+  - command: `.\.venv\Scripts\python.exe .\scripts\generate_academic_artifacts.py`
+- Outputs:
+  - figures: `results/figures/`
+  - tables: `results/tables/`
+  - inventory/documentation: `docs/FIGURES_AND_TABLES.md`
+- Generated figure types:
+  - original dataset distribution
+  - derived train/validation split distribution
+  - training/validation loss curves
+  - validation accuracy and F1 curves
+  - final test metric comparison
+  - CNN and ResNet-50 confusion matrices
+  - final test ROC curves
+- Generated table:
+  - `results/tables/final_test_metrics.md`
+  - `results/tables/final_test_metrics.csv`
+- Academic-use note:
+  - Use final test figures/tables for final claims.
+  - Use validation curves to explain training and model selection.
+  - Do not use final test results to revise frozen thresholds.
+
+### Next Recommended Work
+
+1. Assemble report results section from `results/tables/final_test_metrics.md`.
+2. Select a small set of figures for slides: final metric comparison, confusion matrices, ROC curves, and dataset distribution.
+3. Continue literature review with verified sources only.
+
 ### Final Held-Out Test Evaluation Completed
 
 - Ran the one-time final test evaluation for the frozen ResNet-50 layer4 selection:
