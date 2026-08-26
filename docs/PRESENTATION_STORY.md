@@ -216,30 +216,23 @@ What we did:
 
 ## Final Held-Out Test Result
 
-Final selected model:
+Final selected settings:
 
-- Checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
-- Threshold: `0.45`
-- Test artifact: `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
+- CNN checkpoint: `checkpoints/cnn_baseline_cuda_best.pt`, threshold `0.50`
+- ResNet-50 checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`, threshold `0.45`
+- CNN test artifact: `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`
+- ResNet-50 test artifact: `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
 
-| Metric | Value |
-|---|---:|
-| Accuracy | 0.8381 |
-| Precision | 0.7955 |
-| Recall/sensitivity | 0.9974 |
-| Specificity | 0.5726 |
-| F1 | 0.8851 |
-| ROC-AUC | 0.9788 |
-| TP | 389 |
-| TN | 134 |
-| FP | 100 |
-| FN | 1 |
+| Model | Accuracy | Precision | Recall/sensitivity | Specificity | F1 | ROC-AUC | TP | TN | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CNN baseline | 0.7532 | 0.7177 | 0.9974 | 0.3462 | 0.8348 | 0.9398 | 389 | 81 | 153 | 1 |
+| ResNet-50 layer4 | 0.8381 | 0.7955 | 0.9974 | 0.5726 | 0.8851 | 0.9788 | 389 | 134 | 100 | 1 |
 
 Interpretation:
 
-- The model missed only 1 pneumonia case on the held-out test set.
-- The chosen threshold successfully prioritized sensitivity.
-- The tradeoff was lower specificity: 100 normal images were predicted as pneumonia.
+- Both models missed only 1 pneumonia case on the held-out test set.
+- ResNet-50 did not improve recall over the CNN baseline on final test, because both reached 0.9974 recall.
+- ResNet-50 did improve the tradeoff: it reduced false positives from 153 to 100 and improved specificity, precision, F1, accuracy, and ROC-AUC.
 - Final test performance is lower than validation performance, so the report should distinguish validation model selection from final generalization.
 
 ## Reproducibility Story
@@ -271,12 +264,12 @@ Suggested flow:
    - layer4 fine-tuned ResNet-50.
 8. Present validation results and confusion counts.
 9. Explain threshold analysis and why threshold `0.45` may be chosen.
-10. Present the final held-out test result: high sensitivity, lower specificity.
+10. Present the final held-out test comparison: tied sensitivity, but ResNet-50 has fewer false positives and better overall metrics.
 11. Close with limitations and next steps.
 
 ## Limitations To Mention
 
-- Validation results are not final test results.
+- Validation results were stronger than final test results, so final claims should use the held-out test table.
 - The dataset is imbalanced toward pneumonia.
 - The model is not clinically validated.
 - Chest X-ray labels may contain noise.
@@ -285,6 +278,5 @@ Suggested flow:
 
 ## Next Steps
 
-1. Decide whether CNN also needs a frozen final test evaluation for side-by-side final comparison.
-2. Build report tables and presentation slides from saved artifacts.
-3. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.
+1. Build report tables and presentation slides from saved artifacts.
+2. Treat near-duplicate and patient-level overlap checks as optional extra rigor if time allows.

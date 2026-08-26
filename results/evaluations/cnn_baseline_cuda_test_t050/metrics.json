@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "run_id": "cnn_baseline_cuda_test_t050",
+    "checkpoint": "checkpoints\\cnn_baseline_cuda_best.pt",
+    "checkpoint_epoch": 10,
+    "checkpoint_metadata": {
+      "run_id": "cnn_baseline_cuda",
+      "model": "cnn",
+      "data_config": {
+        "data_dir": "data",
+        "split_file": "results\\splits\\train_val_split_seed42.json",
+        "image_size": "224",
+        "batch_size": "32",
+        "num_workers": "2",
+        "seed": "42"
+      },
+      "train_config": {
+        "epochs": "15",
+        "learning_rate": "0.001",
+        "weight_decay": "0.0001",
+        "patience": "5",
+        "checkpoint_dir": "checkpoints",
+        "results_dir": "results"
+      },
+      "threshold": 0.5,
+      "class_weights": "none",
+      "best_metric": "f1",
+      "trainable_parameters": 389890,
+      "device": "cuda",
+      "torch_version": "2.11.0+cu128",
+      "cuda_available": true,
+      "cuda_device": "NVIDIA T600 Laptop GPU"
+    },
+    "model": "cnn",
+    "split": "test",
+    "data_config": {
+      "data_dir": "data",
+      "split_file": "results\\splits\\train_val_split_seed42.json",
+      "image_size": "224",
+      "batch_size": "32",
+      "num_workers": "2",
+      "seed": "42"
+    },
+    "threshold": 0.5,
+    "device": "cuda",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA T600 Laptop GPU",
+    "num_examples": 624,
+    "max_batches": null
+  },
+  "metrics": {
+    "tp": 389,
+    "tn": 81,
+    "fp": 153,
+    "fn": 1,
+    "accuracy": 0.7532051282051282,
+    "precision": 0.7177121771217713,
+    "recall_sensitivity": 0.9974358974358974,
+    "specificity": 0.34615384615384615,
+    "f1": 0.8347639484978542,
+    "threshold": 0.5,
+    "roc_auc": 0.9398202936664475
+  }
+}

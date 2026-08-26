@@ -53,10 +53,30 @@ Final held-out test result for this frozen selection:
 | FP | 100 |
 | FN | 1 |
 
-Artifacts:
+ResNet-50 artifacts:
 
 - `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
 - `results/evaluations/resnet50_layer4_cuda_test_t045/probabilities.csv`
+
+CNN baseline final held-out test result:
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.7532 |
+| Precision | 0.7177 |
+| Recall/sensitivity | 0.9974 |
+| Specificity | 0.3462 |
+| F1-score | 0.8348 |
+| ROC-AUC | 0.9398 |
+| TP | 389 |
+| TN | 81 |
+| FP | 153 |
+| FN | 1 |
+
+CNN artifacts:
+
+- `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`
+- `results/evaluations/cnn_baseline_cuda_test_t050/probabilities.csv`
 
 ## Current Best Validation Model
 
@@ -251,7 +271,15 @@ Do not use `data/test` to choose the threshold.
 
 ## Final Test Evaluation
 
-The model and threshold were frozen, and this command has already been run once for the final selected model/threshold:
+The models and thresholds were frozen, and these commands have already been run once for the final comparison.
+
+CNN baseline:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\cnn_baseline_cuda_best.pt --split test --batch-size 32 --threshold 0.50 --run-id cnn_baseline_cuda_test_t050 --export-probabilities
+```
+
+ResNet-50 layer4:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
@@ -273,12 +301,12 @@ Example with threshold `0.45`:
 
 After final test evaluation, update:
 
-- `docs/RESULTS_TRACKER.md` - done for ResNet-50 layer4
-- `docs/EXPERIMENT_LOG.md` - done for ResNet-50 layer4
-- `docs/HANDOFF.md` - done for ResNet-50 layer4
-- `PROJECT_CONTEXT.md` - done for ResNet-50 layer4
+- `docs/RESULTS_TRACKER.md` - done for CNN and ResNet-50 layer4
+- `docs/EXPERIMENT_LOG.md` - done for CNN and ResNet-50 layer4
+- `docs/HANDOFF.md` - done for CNN and ResNet-50 layer4
+- `PROJECT_CONTEXT.md` - done for CNN and ResNet-50 layer4
 
-Frozen final test command:
+Frozen ResNet-50 final test command:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
@@ -295,7 +323,7 @@ git status --short
 Suggested commit message for the current work:
 
 ```text
-Document dataset audit and final ResNet test results
+Document dataset audit and final model comparison
 ```
 
 More detailed alternative:

@@ -6,19 +6,20 @@ This file is for final or near-final quantitative results. Only record actual co
 
 ## Final Test Results
 
-Final test evaluation was run once after freezing the selected model and threshold.
+Final test evaluations were run once after freezing each selected model and threshold.
 
-Selected model:
+Selected model settings:
 
-- Checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
-- Run ID: `resnet50_layer4_cuda_test_t045`
-- Threshold: `0.45`
-- Metrics artifact: `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`
-- Probability export: `results/evaluations/resnet50_layer4_cuda_test_t045/probabilities.csv`
+- CNN checkpoint: `checkpoints/cnn_baseline_cuda_best.pt`
+- CNN threshold: `0.50`
+- CNN test artifacts: `results/evaluations/cnn_baseline_cuda_test_t050/`
+- ResNet-50 checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
+- ResNet-50 threshold: `0.45`
+- ResNet-50 test artifacts: `results/evaluations/resnet50_layer4_cuda_test_t045/`
 
 | Model | Accuracy | Precision | Recall/Sensitivity | Specificity | F1 | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
-| CNN from scratch | TBD | TBD | TBD | TBD | TBD | TBD |
+| CNN from scratch | 0.7532 | 0.7177 | 0.9974 | 0.3462 | 0.8348 | 0.9398 |
 | ResNet-50 layer4 fine-tuned | 0.8381 | 0.7955 | 0.9974 | 0.5726 | 0.8851 | 0.9788 |
 
 ## Confusion Matrices
@@ -27,8 +28,8 @@ Selected model:
 
 |  | Predicted NORMAL | Predicted PNEUMONIA |
 |---|---:|---:|
-| Actual NORMAL | TN: TBD | FP: TBD |
-| Actual PNEUMONIA | FN: TBD | TP: TBD |
+| Actual NORMAL | TN: 81 | FP: 153 |
+| Actual PNEUMONIA | FN: 1 | TP: 389 |
 
 ### ResNet-50
 
@@ -39,20 +40,20 @@ Selected model:
 
 ## Interpretation Notes
 
-- The frozen ResNet-50 layer4 model achieved very high held-out test pneumonia recall/sensitivity: `0.9974`.
-- The model missed 1 pneumonia image out of 390 pneumonia test images.
-- The main tradeoff is specificity: `0.5726`, with 100 normal images incorrectly predicted as pneumonia.
-- This behavior is consistent with choosing threshold `0.45` to prioritize avoiding false negatives.
-- Test F1 and accuracy are lower than validation, so the final story should emphasize generalization tradeoffs instead of only the high validation metrics.
-- ROC-AUC remains high at `0.9788`, suggesting the probability ranking is strong even though the chosen threshold favors sensitivity over specificity.
+- Both final models achieved very high held-out test pneumonia recall/sensitivity: `0.9974`.
+- Both models missed 1 pneumonia image out of 390 pneumonia test images.
+- ResNet-50 layer4 performed better overall: higher accuracy, precision, specificity, F1, and ROC-AUC.
+- The most important difference is false positives: CNN had 153 false positives, while ResNet-50 had 100.
+- The main weakness for both models is specificity, especially for the CNN.
+- Final test performance is lower than validation performance, so the final story should emphasize generalization tradeoffs instead of only the high validation metrics.
 
 Required interpretation:
 
-- Which model had better pneumonia recall? TBD until CNN is evaluated on test.
-- Which model had fewer false negatives? TBD until CNN is evaluated on test.
-- Did higher accuracy correspond to better medically relevant behavior? For the ResNet-50 result, high recall came with lower specificity.
-- Were there tradeoffs between sensitivity and specificity? Yes: only 1 FN, but 100 FP.
-- Are results stable enough to support the conclusion? Validation-to-test drop means conclusions should be cautious and framed around the saved final test result.
+- Which model had better pneumonia recall? They tied at `0.9974`.
+- Which model had fewer false negatives? They tied with `1` false negative each.
+- Did higher accuracy correspond to better medically relevant behavior? ResNet-50 had higher accuracy while preserving the same pneumonia recall and reducing false positives.
+- Were there tradeoffs between sensitivity and specificity? Yes: both models prioritized sensitivity, but ResNet-50 had a better sensitivity/specificity balance.
+- Are results stable enough to support the conclusion? The validation-to-test drop means conclusions should be cautious, but the final test comparison supports ResNet-50 as the stronger model.
 
 ## Figures to Produce
 

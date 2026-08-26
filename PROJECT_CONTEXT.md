@@ -87,23 +87,23 @@ Completed:
 - Full hash/verify dataset audit completed; no cross-split exact duplicate leakage detected.
 - Final model and threshold frozen before held-out test evaluation.
 - One-time final held-out test evaluation completed for frozen ResNet-50 layer4 model at threshold 0.45.
+- One-time final held-out test evaluation completed for frozen CNN baseline at threshold 0.50.
 
 Not yet completed:
 
 - Near-duplicate or patient-level overlap audit
-- CNN held-out test evaluation, if the report requires final test comparison for both model families
 - Literature review
 - Final report
 - Presentation/viva preparation
 
 ## Immediate Next Step
 
-Decide whether to run held-out test evaluation for the CNN baseline for direct final comparison, then prepare final tables/figures and narrative.
+Prepare final tables/figures and narrative from the completed held-out CNN vs ResNet-50 comparison.
 
 Expected work:
 
 1. Use the saved final ResNet-50 test result from `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`.
-2. If final CNN comparison is required, freeze its threshold/model before evaluating it on `data/test`.
+2. Use the saved final CNN test result from `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`.
 3. Update report tables and slides from `docs/RESULTS_TRACKER.md`.
 4. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
 
@@ -134,6 +134,15 @@ Final held-out test result for frozen ResNet-50 layer4 at threshold 0.45:
 | 0.8381 | 0.7955 | 0.9974 | 0.5726 | 0.8851 | 0.9788 | 389 | 134 | 100 | 1 |
 
 Interpretation: the frozen model missed only 1 pneumonia case on the held-out test set, but this sensitivity came with a specificity tradeoff: 100 normal images were predicted as pneumonia.
+
+Final held-out test comparison:
+
+| Model | Threshold | Accuracy | Precision | Recall/sensitivity | Specificity | F1-score | ROC-AUC | TP | TN | FP | FN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CNN baseline | 0.50 | 0.7532 | 0.7177 | 0.9974 | 0.3462 | 0.8348 | 0.9398 | 389 | 81 | 153 | 1 |
+| ResNet-50 layer4 | 0.45 | 0.8381 | 0.7955 | 0.9974 | 0.5726 | 0.8851 | 0.9788 | 389 | 134 | 100 | 1 |
+
+Interpretation: both models tied on pneumonia recall and false negatives, but ResNet-50 reduced false positives by 53 and improved specificity, precision, F1, accuracy, and ROC-AUC.
 
 ## Documentation Map
 

@@ -145,6 +145,10 @@ Evaluate final checkpoints:
 # Final ResNet-50 layer4 test evaluation.
 # This command was run once after the model and threshold were frozen.
 .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --threshold 0.45 --run-id resnet50_layer4_cuda_test_t045 --export-probabilities
+
+# Final CNN baseline test evaluation.
+# This command was run once after the CNN checkpoint and threshold were frozen.
+.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\cnn_baseline_cuda_best.pt --split test --batch-size 32 --threshold 0.50 --run-id cnn_baseline_cuda_test_t050 --export-probabilities
 ```
 
 Generate figures:
@@ -165,5 +169,5 @@ Generate figures:
 - [x] Metric computation code documented.
 - [x] Exact duplicate hash audit completed.
 - [x] Final ResNet-50 layer4 test evaluation performed once after freezing model and threshold.
-- [ ] CNN final test evaluation performed, if required for final side-by-side comparison.
+- [x] CNN final test evaluation performed once after freezing model and threshold.
 - [ ] Final figures and tables traceable to saved result files.

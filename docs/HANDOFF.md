@@ -29,9 +29,50 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ### Next Recommended Work
 
-1. Decide whether the final report needs CNN held-out test evaluation for direct final comparison.
-2. If CNN test evaluation is needed, freeze its checkpoint/threshold before running it.
-3. Build final result tables and presentation figures from saved artifacts.
+1. Use the saved CNN and ResNet-50 final test metrics in `docs/RESULTS_TRACKER.md`.
+2. Build final result tables and presentation figures from saved artifacts.
+3. Discuss the final tradeoff clearly: both models tied on recall, while ResNet-50 reduced false positives.
+
+### CNN Baseline Threshold Frozen
+
+- Ran validation-only threshold sweep for the CNN baseline before held-out CNN test evaluation:
+  - command: `.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\cnn_baseline_cuda_best.pt --split val --batch-size 32 --run-id cnn_baseline_cuda_val_threshold_sweep --export-probabilities --sweep-thresholds`
+  - metrics: `results/evaluations/cnn_baseline_cuda_val_threshold_sweep/metrics.json`
+- Validation result at threshold 0.50:
+  - accuracy: 0.9604
+  - precision: 0.9583
+  - recall/sensitivity: 0.9897
+  - specificity: 0.8756
+  - F1-score: 0.9738
+  - ROC-AUC: 0.9916
+  - confusion counts: TP 575, TN 176, FP 25, FN 6
+- Threshold decision:
+  - Frozen CNN checkpoint: `checkpoints/cnn_baseline_cuda_best.pt`
+  - Frozen CNN threshold: 0.50
+  - Reason: threshold 0.50 had the best validation F1 in the sweep.
+  - A zero-false-negative threshold existed at 0.05, but it sharply reduced validation specificity, so it was not selected.
+
+### CNN Baseline Final Test Evaluation Completed
+
+- Ran the one-time final test evaluation for the frozen CNN baseline:
+  - command: `.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\cnn_baseline_cuda_best.pt --split test --batch-size 32 --threshold 0.50 --run-id cnn_baseline_cuda_test_t050 --export-probabilities`
+  - checkpoint: `checkpoints/cnn_baseline_cuda_best.pt`
+  - threshold: 0.50
+  - split: `data/test`
+  - metrics: `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`
+  - probabilities: `results/evaluations/cnn_baseline_cuda_test_t050/probabilities.csv`
+- Final test metrics:
+  - accuracy: 0.7532
+  - precision: 0.7177
+  - recall/sensitivity: 0.9974
+  - specificity: 0.3462
+  - F1-score: 0.8348
+  - ROC-AUC: 0.9398
+  - confusion counts: TP 389, TN 81, FP 153, FN 1
+- Comparison with ResNet-50:
+  - Both models had 1 false negative and recall 0.9974.
+  - ResNet-50 reduced false positives from 153 to 100.
+  - ResNet-50 had better accuracy, precision, specificity, F1, and ROC-AUC.
 
 ### Final Model And Threshold Frozen
 
@@ -69,7 +110,7 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 1. Use the saved final test metrics in `docs/RESULTS_TRACKER.md`.
 2. Update the final report/presentation tables from saved artifacts.
-3. Decide whether CNN also needs one frozen final test evaluation for side-by-side final comparison.
+3. Treat near-duplicate or patient-level overlap checks as optional extra rigor if time allows.
 
 ### Evaluation Tooling and Validation Analysis Added
 

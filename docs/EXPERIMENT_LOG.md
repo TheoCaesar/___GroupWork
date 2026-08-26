@@ -235,6 +235,35 @@ Notes:
 - The model was selected by validation F1.
 - Training reached epoch 15 and stopped after 5 epochs without improving beyond epoch 10.
 - Validation behavior was somewhat unstable across epochs, with several swings between high recall/low specificity and high specificity/lower recall. Threshold analysis or calibration may be useful after comparing against ResNet-50.
+- Validation-only threshold sweep artifacts were saved under `results/evaluations/cnn_baseline_cuda_val_threshold_sweep/`.
+- Threshold 0.50 had the best validation F1 and was frozen for the CNN held-out test evaluation.
+- A zero-false-negative validation threshold existed at 0.05, but it sharply reduced specificity and was not selected.
+
+Final held-out test result at threshold 0.50:
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 0.7532 |
+| Precision | 0.7177 |
+| Recall/sensitivity | 0.9974 |
+| Specificity | 0.3462 |
+| F1-score | 0.8348 |
+| ROC-AUC | 0.9398 |
+| TP | 389 |
+| TN | 81 |
+| FP | 153 |
+| FN | 1 |
+
+Final test artifacts:
+
+- `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`
+- `results/evaluations/cnn_baseline_cuda_test_t050/probabilities.csv`
+
+Final test interpretation:
+
+- The CNN matched ResNet-50 on held-out pneumonia recall and false negatives.
+- The CNN produced substantially more false positives than ResNet-50: 153 versus 100.
+- This supports ResNet-50 as the stronger final model because it preserved sensitivity while improving specificity and overall ranking quality.
 
 ## Smoke Checks
 
