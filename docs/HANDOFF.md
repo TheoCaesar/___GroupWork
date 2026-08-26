@@ -4,6 +4,80 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Evaluation Tooling and Validation Analysis Added
+
+- Replaced the `src/evaluate.py` placeholder with a reusable checkpoint evaluator.
+- Added support for:
+  - loading a saved model checkpoint;
+  - evaluating either `val` or `test` split, with `val` as the default;
+  - saving metrics to JSON;
+  - exporting per-image pneumonia probabilities;
+  - computing validation ROC-AUC;
+  - sweeping thresholds from 0.05 to 0.95.
+- Ran validation-only evaluation for the current leading checkpoint:
+  - command: `python -m src.evaluate --checkpoint checkpoints/resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val --export-probabilities --sweep-thresholds`
+  - metrics: `results/evaluations/resnet50_layer4_cuda_val/metrics.json`
+  - probabilities: `results/evaluations/resnet50_layer4_cuda_val/probabilities.csv`
+- Default threshold 0.50 validation result:
+  - accuracy: 0.9910
+  - precision: 0.9898
+  - recall/sensitivity: 0.9983
+  - specificity: 0.9701
+  - F1-score: 0.9940
+  - ROC-AUC: 0.9998
+  - confusion counts: TP 580, TN 195, FP 6, FN 1
+- Coarse threshold sweep note:
+  - threshold 0.45 produced 100% validation recall with 6 false positives and 0 false negatives.
+  - threshold 0.90 produced the highest coarse-sweep validation F1, with 0 false positives and 5 false negatives.
+  - Because pneumonia false negatives are especially important, threshold choice should be discussed carefully before final testing.
+- Important interpretation:
+  - This analysis used the derived validation split only.
+  - The final test set remains untouched.
+
+### Next Recommended Work
+
+1. Decide whether model selection should use default threshold 0.50 or a validation-chosen threshold such as 0.45.
+2. If the team wants a cleaner threshold-search story, add a finer validation threshold sweep around 0.35 to 0.55.
+3. Run exact duplicate or near-duplicate audit before final claims.
+4. Once model and threshold are frozen, run final evaluation on `data/test` exactly once per selected model.
+
+### Full Fine-Tuned ResNet-50 Layer4 Completed
+
+- Ran the full reportable fine-tuned ResNet-50 experiment:
+  - command: `python -m src.train --model resnet50_layer4 --batch-size 16 --run-id resnet50_layer4_cuda`
+  - run ID: `resnet50_layer4_cuda`
+  - device: CUDA, `NVIDIA T600 Laptop GPU`
+  - split: `results/splits/train_val_split_seed42.json`
+  - trainable parameters: 14,968,834
+  - checkpoint: `checkpoints/resnet50_layer4_cuda_best.pt`
+  - logs: `results/runs/resnet50_layer4_cuda/`
+- Best validation checkpoint:
+  - best epoch: 11
+  - selection metric: validation F1
+  - validation loss: 0.0183
+  - accuracy: 0.9910
+  - precision: 0.9898
+  - recall/sensitivity: 0.9983
+  - specificity: 0.9701
+  - F1-score: 0.9940
+  - confusion counts: TP 580, TN 195, FP 6, FN 1
+- Comparison against prior reportable runs on the same split:
+  - `cnn_baseline_cuda` validation F1: 0.9738; recall/sensitivity: 0.9897; specificity: 0.8756
+  - `resnet50_frozen_cuda` validation F1: 0.9670; recall/sensitivity: 0.9587; specificity: 0.9303
+  - `resnet50_layer4_cuda` validation F1: 0.9940; recall/sensitivity: 0.9983; specificity: 0.9701
+  - Fine-tuned ResNet-50 currently leads on validation F1, accuracy, pneumonia recall, and overall balance.
+- Important interpretation:
+  - These are validation results only.
+  - The final test set remains untouched.
+  - Before final test evaluation, implement a reusable evaluation script and consider validation-only threshold/probability analysis.
+
+### Next Recommended Work
+
+1. Implement `src/evaluate.py` to load a saved checkpoint and evaluate a chosen split reproducibly.
+2. Add validation-only probability export or threshold analysis for the leading model.
+3. Decide whether a class-weighted-loss follow-up is necessary; current validation recall is already very high.
+4. Only after model selection is frozen, run final evaluation on `data/test`.
+
 ### Full Frozen ResNet-50 Completed
 
 - Ran the full reportable frozen ResNet-50 transfer-learning experiment:

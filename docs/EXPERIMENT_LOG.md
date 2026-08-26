@@ -56,6 +56,58 @@ Notes:
 
 ## Completed Experiments
 
+### Experiment ID: `resnet50_layer4_cuda`
+
+| Field | Value |
+|---|---|
+| Date | 2026-08-26 |
+| Model | ImageNet-pretrained ResNet-50 with layer4 and classifier fine-tuned |
+| Purpose | Fine-tuning comparison against CNN baseline and frozen ResNet-50 on the derived train/validation split |
+| Dataset split | `results/splits/train_val_split_seed42.json` |
+| Input size | 224 x 224 |
+| Preprocessing | Convert to RGB, resize, ImageNet normalization |
+| Augmentation | Mild rotation, translation, and scale on training only |
+| Class imbalance strategy | None |
+| Loss function | Cross entropy |
+| Optimizer | AdamW |
+| Learning rate | 0.001 |
+| Weight decay | 0.0001 |
+| Batch size | 16 |
+| Epochs | 15 maximum |
+| Early stopping | Patience 5 on validation F1 |
+| Seed | 42 |
+| Device | CUDA: NVIDIA T600 Laptop GPU |
+| Trainable parameters | 14,968,834 |
+| Checkpoint path | `checkpoints/resnet50_layer4_cuda_best.pt` |
+| Log/result path | `results/runs/resnet50_layer4_cuda/` |
+
+Best validation result:
+
+| Metric | Value |
+|---|---:|
+| Best epoch | 11 |
+| Validation loss | 0.0183 |
+| Accuracy | 0.9910 |
+| Precision | 0.9898 |
+| Recall/sensitivity | 0.9983 |
+| Specificity | 0.9701 |
+| F1-score | 0.9940 |
+| TP | 580 |
+| TN | 195 |
+| FP | 6 |
+| FN | 1 |
+| ROC-AUC | 0.9998 |
+
+Notes:
+
+- These are validation metrics from the derived validation split, not final test metrics.
+- The model was selected by validation F1.
+- Training completed all 15 scheduled epochs; the best checkpoint was epoch 11.
+- This is currently the strongest validation model among the reportable runs, improving validation F1 and pneumonia recall over both the CNN baseline and frozen ResNet-50.
+- Validation-only threshold sweep artifacts were saved under `results/evaluations/resnet50_layer4_cuda_val/`.
+- Coarse threshold sweep found threshold 0.45 gives 100% validation recall with 6 false positives and 0 false negatives; threshold 0.90 gives the highest coarse-sweep F1 but has 5 false negatives.
+- The held-out test set remains untouched.
+
 ### Experiment ID: `resnet50_frozen_cuda`
 
 | Field | Value |

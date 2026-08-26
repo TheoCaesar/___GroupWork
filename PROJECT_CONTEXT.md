@@ -80,11 +80,14 @@ Completed:
 - CUDA smoke training checks passed for CNN and frozen ResNet-50.
 - Full CNN baseline training completed on CUDA.
 - Full frozen ResNet-50 transfer-learning experiment completed on CUDA.
+- Full fine-tuned ResNet-50 layer4 experiment completed on CUDA.
+- Reusable checkpoint evaluator implemented in `src/evaluate.py`.
+- Validation-only evaluation and threshold sweep completed for `resnet50_layer4_cuda`.
 
 Not yet completed:
 
 - Exact duplicate or near-duplicate audit
-- Fine-tuned ResNet-50 experiment
+- Final threshold selection
 - Final held-out test evaluation
 - Literature review
 - Final report
@@ -92,15 +95,15 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Run a controlled fine-tuned ResNet-50 validation experiment if compute allows.
+Decide the final model-selection threshold using validation evidence before touching the held-out test set.
 
 Expected work:
 
-1. Train `resnet50_layer4` on the same derived split used by the CNN and frozen ResNet-50 runs.
-2. Use a smaller batch size if GPU memory is tight, likely 16 or 8 on the 4 GB NVIDIA T600 Laptop GPU.
-3. Compare validation metrics before using the test set.
-4. Decide whether threshold analysis or class-weighted loss is needed.
-5. Keep `data/test` untouched until final evaluation.
+1. Review validation threshold behavior for `resnet50_layer4_cuda`.
+2. Decide whether to use the default threshold 0.50 or a validation-chosen threshold such as 0.45.
+3. Optionally run a finer validation threshold sweep around 0.35 to 0.55.
+4. Run exact duplicate or near-duplicate audit before final claims.
+5. Keep `data/test` untouched until model and threshold are frozen.
 
 Latest reportable validation result:
 
@@ -108,11 +111,15 @@ Latest reportable validation result:
 |---|---|---:|---:|---:|---:|---:|---|
 | `cnn_baseline_cuda` | Simple CNN | 10 | 0.9604 | 0.9897 | 0.8756 | 0.9738 | `checkpoints/cnn_baseline_cuda_best.pt` |
 | `resnet50_frozen_cuda` | Frozen ResNet-50 | 10 | 0.9514 | 0.9587 | 0.9303 | 0.9670 | `checkpoints/resnet50_frozen_cuda_best.pt` |
+| `resnet50_layer4_cuda` | ResNet-50 layer4 fine-tuned | 11 | 0.9910 | 0.9983 | 0.9701 | 0.9940 | `checkpoints/resnet50_layer4_cuda_best.pt` |
 
 Current validation interpretation:
 
-- CNN currently leads on validation F1 and pneumonia recall.
-- Frozen ResNet-50 currently leads on precision and specificity.
+- Fine-tuned ResNet-50 currently leads on validation F1, accuracy, pneumonia recall, and overall balance.
+- CNN remains a useful simpler baseline with strong pneumonia recall but weaker specificity.
+- Frozen ResNet-50 was more specific than the CNN baseline, but did not improve F1 or recall.
+- Validation ROC-AUC for `resnet50_layer4_cuda` at the saved checkpoint is 0.9998.
+- A coarse validation threshold sweep found threshold 0.45 gives 100% recall with 6 false positives and 0 false negatives; threshold 0.90 maximizes coarse-sweep F1 but has 5 false negatives.
 - These are validation results only; the held-out test set is still untouched.
 
 ## Documentation Map

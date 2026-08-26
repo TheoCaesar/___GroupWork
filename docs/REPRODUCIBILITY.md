@@ -49,7 +49,7 @@ The exact structure may change slightly if implementation needs justify it.
 | Download date | TBD |
 | Original split used? | Original train/test present; original validation split not used for model selection |
 | Custom validation split used? | Yes, stratified 15% split from `data/train`, seed 42 |
-| Test set untouched until final evaluation? | Required; no training/evaluation code run yet |
+| Test set untouched until final evaluation? | Yes; training and evaluation so far used only training-derived validation data |
 
 Dataset audit details belong in `DATA_AUDIT.md`.
 
@@ -65,7 +65,7 @@ Planned controls:
 
 | Seed Purpose | Value |
 |---|---|
-| Global seed | TBD |
+| Global seed | 42 |
 | Train/validation split seed | 42 |
 
 ## Installation
@@ -97,13 +97,19 @@ Dataset audit:
 Train CNN baseline:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.train --model cnn
+.\.venv\Scripts\python.exe -m src.train --model cnn --run-id cnn_baseline_cuda
 ```
 
-Train ResNet-50:
+Train frozen ResNet-50:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.train --model resnet50_frozen
+.\.venv\Scripts\python.exe -m src.train --model resnet50_frozen --run-id resnet50_frozen_cuda
+```
+
+Train fine-tuned ResNet-50 layer4:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.train --model resnet50_layer4 --batch-size 16 --run-id resnet50_layer4_cuda
 ```
 
 Smoke-check commands:
@@ -116,7 +122,11 @@ Smoke-check commands:
 Evaluate final checkpoints:
 
 ```powershell
-# TBD
+# Validation-only evaluation for model selection; does not touch data/test.
+.\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split val --batch-size 16 --run-id resnet50_layer4_cuda_val --export-probabilities --sweep-thresholds
+
+# Final test evaluation placeholder. Run only after model and threshold are frozen.
+# .\.venv\Scripts\python.exe -m src.evaluate --checkpoint .\checkpoints\resnet50_layer4_cuda_best.pt --split test --batch-size 16 --run-id resnet50_layer4_cuda_test --export-probabilities
 ```
 
 Generate figures:
@@ -132,8 +142,8 @@ Generate figures:
 - [x] Validation strategy documented.
 - [x] Dependencies pinned or recorded.
 - [x] Seeds recorded for split generation.
-- [ ] Training commands recorded.
-- [ ] Checkpoint paths recorded.
-- [ ] Metric computation code documented.
+- [x] Training commands recorded.
+- [x] Checkpoint paths recorded.
+- [x] Metric computation code documented.
 - [ ] Final test evaluation performed once per selected model.
 - [ ] Final figures and tables traceable to saved result files.
