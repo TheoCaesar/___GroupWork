@@ -4,6 +4,27 @@ This file is the dated high-level project handoff. Each entry should summarize w
 
 ## 2026-08-26
 
+### Literature Review Source Set Started
+
+- Reviewed assignment/report requirements:
+  - final paper length: 5-7 pages, excluding references;
+  - CVPR-style two-column LaTeX template;
+  - abstract no more than 300 words;
+  - Related Work worth 10%;
+  - Method worth 30%;
+  - Experiments & Results worth 40%.
+- Updated `docs/LITERATURE_REVIEW.md` with:
+  - source strategy prioritizing PubMed, IEEE/CVF, Springer, ACM, and Nature-family sources;
+  - verified source notes;
+  - draft related-work paragraphs.
+- Added project BibTeX entries to `docs/assignment/latex/references.bib`.
+- Source themes covered:
+  - deep learning in medical imaging;
+  - pediatric pneumonia chest X-ray classification;
+  - transfer learning in medical imaging and chest X-ray pneumonia detection;
+  - ResNet and ImageNet pretraining foundations;
+  - chest radiograph generalization and medical imaging ML evaluation risks.
+
 ### Academic Figures And Tables Generated
 
 - Added `scripts/generate_academic_artifacts.py` to regenerate academic-style outputs from saved project artifacts.

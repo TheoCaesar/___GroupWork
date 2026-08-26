@@ -90,6 +90,7 @@ Completed:
 - One-time final held-out test evaluation completed for frozen CNN baseline at threshold 0.50.
 - Academic-style figures and final metric tables generated from saved artifacts.
 - Draft academic results section created with final tables, figure references, captions, interpretation, and limitations.
+- Literature review source set started using PubMed/IEEE/Springer/Nature-family priority sources; BibTeX entries added to `docs/assignment/latex/references.bib`.
 
 Not yet completed:
 
@@ -100,15 +101,16 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Use the draft results section, generated figures/tables, and presentation story to assemble the final report and slides.
+Use the draft results section, literature review notes, generated figures/tables, and presentation story to assemble the final report and slides.
 
 Expected work:
 
 1. Use the saved final ResNet-50 test result from `results/evaluations/resnet50_layer4_cuda_test_t045/metrics.json`.
 2. Use the saved final CNN test result from `results/evaluations/cnn_baseline_cuda_test_t050/metrics.json`.
 3. Use `docs/REPORT_RESULTS_SECTION.md` as the starting point for the report results section.
-4. Use figures from `results/figures/` and tables from `results/tables/`.
-5. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
+4. Use `docs/LITERATURE_REVIEW.md` and `docs/assignment/latex/references.bib` for related work.
+5. Use figures from `results/figures/` and tables from `results/tables/`.
+6. Keep near-duplicate or patient-level overlap as a limitation unless additional checks are added.
 
 Latest reportable validation result:
 
