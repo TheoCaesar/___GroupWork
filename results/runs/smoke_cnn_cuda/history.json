@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "run_id": "smoke_cnn_cuda",
+    "model": "cnn",
+    "data_config": {
+      "data_dir": "data",
+      "split_file": "results\\splits\\train_val_split_seed42.json",
+      "image_size": "224",
+      "batch_size": "32",
+      "num_workers": "2",
+      "seed": "42"
+    },
+    "train_config": {
+      "epochs": "1",
+      "learning_rate": "0.001",
+      "weight_decay": "0.0001",
+      "patience": "5",
+      "checkpoint_dir": "checkpoints",
+      "results_dir": "results"
+    },
+    "threshold": 0.5,
+    "class_weights": "none",
+    "best_metric": "f1",
+    "trainable_parameters": 389890,
+    "device": "cuda",
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "cuda_device": "NVIDIA T600 Laptop GPU"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6391158699989319,
+      "val_tp": 47,
+      "val_tn": 3,
+      "val_fp": 12,
+      "val_fn": 2,
+      "val_accuracy": 0.78125,
+      "val_precision": 0.7966101694915254,
+      "val_recall_sensitivity": 0.9591836734693877,
+      "val_specificity": 0.2,
+      "val_f1": 0.8703703703703702,
+      "val_loss": 0.6797173321247101
+    }
+  ]
+}

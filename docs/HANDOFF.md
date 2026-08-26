@@ -84,6 +84,42 @@ This file is the dated high-level project handoff. Each entry should summarize w
 - During actual training, if GPU memory errors occur, reduce batch size to 16 or 8.
 - The next task remains implementing the full training loop with checkpointing and validation metrics.
 
+## 2026-08-26 Training Loop Update
+
+### Work Completed
+
+- Replaced the dry-run-only trainer with a full training loop in `src/train.py`.
+- Added support for:
+  - epoch-based training;
+  - validation after each epoch;
+  - accuracy, precision, recall/sensitivity, specificity, F1-score, TP, TN, FP, FN;
+  - best-checkpoint saving;
+  - JSON and CSV history logs;
+  - early stopping;
+  - optional balanced class weights;
+  - short smoke runs using `--max-train-batches` and `--max-val-batches`;
+  - dry-run validation using `--dry-run`.
+- Ran syntax checks successfully.
+- Ran CUDA smoke training for CNN:
+  - command: `python -m src.train --model cnn --epochs 1 --max-train-batches 2 --max-val-batches 2 --run-id smoke_cnn_cuda`
+  - checkpoint: `checkpoints/smoke_cnn_cuda_best.pt`
+  - logs: `results/runs/smoke_cnn_cuda/`
+- Ran CUDA smoke training for frozen ResNet-50:
+  - command: `python -m src.train --model resnet50_frozen --epochs 1 --max-train-batches 1 --max-val-batches 1 --run-id smoke_resnet50_frozen_cuda`
+  - checkpoint: `checkpoints/smoke_resnet50_frozen_cuda_best.pt`
+  - logs: `results/runs/smoke_resnet50_frozen_cuda/`
+
+### Important Note
+
+The smoke-run metrics are not experimental results and must not be included in the final report. They used only a tiny subset of training/validation batches to verify that the training code, metrics, logging, and checkpoint saving work.
+
+### Next Recommended Work
+
+1. Run a full CNN baseline training experiment.
+2. Run a full frozen ResNet-50 training experiment.
+3. Compare validation behavior before touching the test set.
+4. Decide whether to add balanced loss or fine-tune ResNet layer4 as controlled follow-up experiments.
+
 ## 2026-08-25
 
 ### Work Completed

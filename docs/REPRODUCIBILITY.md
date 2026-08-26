@@ -1,6 +1,6 @@
 # Reproducibility Notes
 
-Last updated: 2026-08-24
+Last updated: 2026-08-26
 
 This document records everything needed to rerun the project and explain how results were produced.
 
@@ -104,6 +104,13 @@ Train ResNet-50:
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.train --model resnet50_frozen
+```
+
+Smoke-check commands:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.train --model cnn --epochs 1 --max-train-batches 2 --max-val-batches 2 --run-id smoke_cnn_cuda
+.\.venv\Scripts\python.exe -m src.train --model resnet50_frozen --epochs 1 --max-train-batches 1 --max-val-batches 1 --run-id smoke_resnet50_frozen_cuda
 ```
 
 Evaluate final checkpoints:

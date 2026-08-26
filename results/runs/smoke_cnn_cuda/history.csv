@@ -1,0 +1,2 @@
+epoch,train_loss,val_tp,val_tn,val_fp,val_fn,val_accuracy,val_precision,val_recall_sensitivity,val_specificity,val_f1,val_loss
+1,0.6391158699989319,47,3,12,2,0.78125,0.7966101694915254,0.9591836734693877,0.2,0.8703703703703702,0.6797173321247101

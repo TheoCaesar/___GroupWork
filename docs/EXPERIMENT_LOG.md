@@ -56,5 +56,36 @@ Notes:
 
 ## Completed Experiments
 
-No completed experiments yet.
+No reportable model-training experiments yet.
 
+## Smoke Checks
+
+These runs verify implementation mechanics only. Do not report their metrics as experimental findings.
+
+### Smoke Check: `smoke_cnn_cuda`
+
+| Field | Value |
+|---|---|
+| Date | 2026-08-26 |
+| Model | CNN baseline |
+| Purpose | Verify CUDA training loop, validation metrics, logging, and checkpoint saving |
+| Command | `python -m src.train --model cnn --epochs 1 --max-train-batches 2 --max-val-batches 2 --run-id smoke_cnn_cuda` |
+| Device | CUDA |
+| Trainable parameters | 389,890 |
+| Checkpoint path | `checkpoints/smoke_cnn_cuda_best.pt` |
+| Log path | `results/runs/smoke_cnn_cuda/` |
+| Reportable? | No |
+
+### Smoke Check: `smoke_resnet50_frozen_cuda`
+
+| Field | Value |
+|---|---|
+| Date | 2026-08-26 |
+| Model | Frozen ResNet-50 |
+| Purpose | Verify CUDA training loop, pretrained model, validation metrics, logging, and checkpoint saving |
+| Command | `python -m src.train --model resnet50_frozen --epochs 1 --max-train-batches 1 --max-val-batches 1 --run-id smoke_resnet50_frozen_cuda` |
+| Device | CUDA |
+| Trainable parameters | 4,098 |
+| Checkpoint path | `checkpoints/smoke_resnet50_frozen_cuda_best.pt` |
+| Log path | `results/runs/smoke_resnet50_frozen_cuda/` |
+| Reportable? | No |

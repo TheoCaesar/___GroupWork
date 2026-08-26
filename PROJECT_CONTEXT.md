@@ -76,11 +76,12 @@ Completed:
 - Project `.venv` dependencies installed and verified with CUDA-enabled PyTorch.
 - CNN and frozen ResNet-50 loader/model dry runs passed on GPU.
 - ImageNet ResNet-50 weights downloaded to the local torch cache.
+- Full training loop implemented.
+- CUDA smoke training checks passed for CNN and frozen ResNet-50.
 
 Not yet completed:
 
 - Exact duplicate or near-duplicate audit
-- Full training loop
 - Training/evaluation execution
 - Experiment execution
 - Literature review
@@ -89,15 +90,14 @@ Not yet completed:
 
 ## Immediate Next Step
 
-Implement the full training loop with validation metrics and checkpointing.
+Run the first full training experiments.
 
 Expected work:
 
-1. Extend `src/train.py` from dry-run mode into actual training.
-2. Track validation accuracy, recall/sensitivity, specificity, F1-score, and loss.
-3. Save best checkpoints using validation performance.
-4. Record CNN and ResNet parameter counts in the experiment log.
-5. Keep `data/test` untouched until final evaluation.
+1. Train the CNN baseline on the full derived train split.
+2. Train the frozen ResNet-50 model on the same split.
+3. Compare validation metrics before using the test set.
+4. Keep `data/test` untouched until final evaluation.
 
 ## Documentation Map
 
