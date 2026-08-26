@@ -17,7 +17,8 @@ Recommended workflow:
 5. Record each training run in `EXPERIMENT_LOG.md`.
 6. Move final test results into `RESULTS_TRACKER.md`.
 7. Keep setup and reproduction steps current in `REPRODUCIBILITY.md`.
-8. Add only verified papers to `LITERATURE_REVIEW.md`.
+8. Use `PRESENTATION_STORY.md` for report, slides, and viva narrative.
+9. Add only verified papers to `LITERATURE_REVIEW.md`.
 
 ## Documentation Principles
 
@@ -38,4 +39,5 @@ Recommended workflow:
 | `DATA_AUDIT.md` | Dataset counts, image properties, split quality, leakage risks |
 | `EXPERIMENT_LOG.md` | Training run records and model-selection notes |
 | `RESULTS_TRACKER.md` | Evaluation metrics, confusion matrices, final comparison tables |
+| `PRESENTATION_STORY.md` | Presentation-friendly story of what was done, why, how, results, and limitations |
 | `LITERATURE_REVIEW.md` | Academic references and relevance notes |

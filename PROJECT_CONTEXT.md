@@ -83,6 +83,7 @@ Completed:
 - Full fine-tuned ResNet-50 layer4 experiment completed on CUDA.
 - Reusable checkpoint evaluator implemented in `src/evaluate.py`.
 - Validation-only evaluation and threshold sweep completed for `resnet50_layer4_cuda`.
+- Presentation narrative started in `docs/PRESENTATION_STORY.md`.
 
 Not yet completed:
 
@@ -136,3 +137,4 @@ Current validation interpretation:
 | `docs/EXPERIMENT_LOG.md` | Record of model runs and hyperparameters |
 | `docs/RESULTS_TRACKER.md` | Final metrics, confusion matrices, and result tables |
 | `docs/LITERATURE_REVIEW.md` | Verified academic sources and notes |
+| `docs/PRESENTATION_STORY.md` | Presentation/viva narrative: what was done, why, how, results, and limitations |
